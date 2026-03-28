@@ -69,15 +69,15 @@ Legend:
 
 ## FastCast
 
-- [ ] `OSf32tos16` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSf32tos8` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSf32tou16` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSf32tou8` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSInitFastCast` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSs16tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSs8tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSu16tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSu8tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSf32tos16` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c` with pointer-based API; truncating conversion with clamp to `s16` range, NaN -> 0.
+- [ ] `OSf32tos8` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; truncating conversion with clamp to `s8` range, NaN -> 0.
+- [ ] `OSf32tou16` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; truncating conversion with clamp to `u16` range, negative/NaN -> 0.
+- [ ] `OSf32tou8` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; truncating conversion with clamp to `u8` range, negative/NaN -> 0.
+- [ ] `OSInitFastCast` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; initializes FastCast state on PC backend (GQR setup not required on PC).
+- [ ] `OSs16tof32` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; pointer-based `s16` -> `f32` conversion.
+- [ ] `OSs8tof32` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; pointer-based `s8` -> `f32` conversion.
+- [ ] `OSu16tof32` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; pointer-based `u16` -> `f32` conversion.
+- [ ] `OSu8tof32` - Status: Implemented - Notes: Implemented in `src/os/OSFastCast.c`; pointer-based `u8` -> `f32` conversion.
 
 ## Idle Function
 
