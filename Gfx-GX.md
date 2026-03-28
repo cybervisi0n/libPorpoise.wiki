@@ -9,6 +9,7 @@ Primary GX emulation layer: state, transforms, lighting, TEV, textures, display 
 - Implemented: broad runtime support for demos and Pikmin rendering
 - Partial: exact parity for some TEV/lighting/depth edge cases
 - Missing: uncommon paths not yet exercised
+- Matrix: [[Gfx-GX-API-Matrix]]
 
 ## Behavior Notes
 
