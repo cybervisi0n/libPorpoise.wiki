@@ -61,11 +61,11 @@ Legend:
 
 ## Error
 
-- [ ] `ASSERT` - Status: Untriaged - Notes: 
-- [ ] `ASSERTMSG` - Status: Untriaged - Notes: 
-- [ ] `OSHalt` - Status: Untriaged - Notes: 
-- [ ] `OSReport` - Status: Untriaged - Notes: 
-- [ ] `OSSetErrorHandler` - Status: Untriaged - Notes: 
+- [ ] `ASSERT` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSAssert.h`; in debug builds calls `OSPanic(__FILE__, __LINE__, ...)`, in `NDEBUG` builds compiled out.
+- [ ] `ASSERTMSG` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSAssert.h`; same behavior as `ASSERT` with explicit message text, compiled out in `NDEBUG`.
+- [ ] `OSHalt` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSAssert.h`; forwards to `OSPanic(__FILE__, __LINE__, "%s", msg)`.
+- [ ] `OSReport` - Status: Implemented - Notes: Implemented in `src/os/OS.c`; timestamped debug logging with format safety checks and thread-local recursion guard to avoid cross-thread false recursion.
+- [ ] `OSSetErrorHandler` - Status: Implemented - Notes: Implemented in `src/os/OSError.c`; validates error index, stores/replaces handler in `__OSErrorTable`, returns previous handler, logs FPE handler state changes.
 
 ## FastCast
 
