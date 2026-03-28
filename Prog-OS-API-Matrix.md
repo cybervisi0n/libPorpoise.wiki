@@ -114,8 +114,8 @@ Legend:
 
 ## Reset Button
 
-- [ ] `OSGetResetSwitchState` - Status: Untriaged - Notes: 
-- [ ] `OSSetResetCallback` - Status: Untriaged - Notes: 
+- [ ] `OSGetResetSwitchState` - Status: Implemented - Notes: Implemented in `src/os/OSResetSW.c` as compatibility alias to `OSGetResetButtonState`; on PC backend uses simulated reset input/debounced state (triggered via `OSSimulateResetButton()`).
+- [ ] `OSSetResetCallback` - Status: Implemented - Notes: Implemented in `src/os/OSResetSW.c`; installs callback and returns previous callback, with one-shot semantics honored when reset is simulated (`OSSimulateResetButton()` clears callback before invocation).
 
 ## Stack
 
