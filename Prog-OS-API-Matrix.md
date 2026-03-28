@@ -20,10 +20,10 @@ Legend:
 
 ## Alarm
 
-- [ ] `OSInitAlarm` - Status: Untriaged - Notes: 
-- [ ] `OSSetAlarm` - Status: Untriaged - Notes: 
-- [ ] `OSSetPeriodicAlarm` - Status: Untriaged - Notes: 
-- [ ] `OSCancelAlarm` - Status: Untriaged - Notes: 
+- [ ] `OSInitAlarm` - Status: Partial - Notes: Present in `src/os/OSAlarm.c` but currently a compatibility no-op; does not proactively start alarm backend (init is lazy in `OSSet*Alarm`).
+- [ ] `OSSetAlarm` - Status: Partial - Notes: One-shot scheduling works via sorted queue + timer thread; callback context is timer thread with `OSContext* = NULL`, and re-arming an already queued `OSAlarm` is not safely handled (no explicit dequeue-before-insert path).
+- [ ] `OSSetPeriodicAlarm` - Status: Partial - Notes: Periodic scheduling/reschedule works for normal use; same caveats as `OSSetAlarm` (thread-context callback + no safe re-arm of already queued alarm object).
+- [ ] `OSCancelAlarm` - Status: Partial - Notes: Queue removal is implemented and thread-safe for normal queued alarms; behavior depends on alarm state integrity (can be undermined by duplicate re-queue case above).
 
 ## Arena
 
