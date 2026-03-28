@@ -174,15 +174,15 @@ Legend:
 
 ## Thread Synchronization
 
-- [ ] `OSInitCond` - Status: Untriaged - Notes: 
-- [ ] `OSInitMessageQueue` - Status: Untriaged - Notes: 
-- [ ] `OSInitMutex` - Status: Untriaged - Notes: 
-- [ ] `OSJamMessage` - Status: Untriaged - Notes: 
-- [ ] `OSLockMutex` - Status: Untriaged - Notes: 
-- [ ] `OSReceiveMessage` - Status: Untriaged - Notes: 
-- [ ] `OSSendMessage` - Status: Untriaged - Notes: 
-- [ ] `OSSignalCond` - Status: Untriaged - Notes: 
-- [ ] `OSTryLockMutex` - Status: Untriaged - Notes: 
-- [ ] `OSUnlockMutex` - Status: Untriaged - Notes: 
-- [ ] `OSWaitCond` - Status: Untriaged - Notes: 
+- [ ] `OSInitCond` - Status: Implemented - Notes: Implemented in `src/os/OSMutex.c`; initializes condition-variable wait queue.
+- [ ] `OSInitMessageQueue` - Status: Implemented - Notes: Implemented in `src/os/OSMessage.c`; initializes send/receive wait queues and circular-buffer metadata (invalid/zero capacity now guarded by send/receive paths).
+- [ ] `OSInitMutex` - Status: Implemented - Notes: Implemented in `src/os/OSMutex.c`; initializes owner/count and wait queue.
+- [ ] `OSJamMessage` - Status: Partial - Notes: Implemented head-insert semantics in `src/os/OSMessage.c`, but blocking/wakeup behavior depends on `OSSleepThread`/`OSWakeupThread` PC stubs.
+- [ ] `OSLockMutex` - Status: Partial - Notes: Recursive owner/count semantics implemented in `src/os/OSMutex.c`, but wait/wakeup relies on thread sleep/wake stubs (not full SDK scheduler queues).
+- [ ] `OSReceiveMessage` - Status: Partial - Notes: Circular-buffer dequeue and block/non-block modes implemented, but blocking semantics depend on stubbed thread queue wake/sleep behavior.
+- [ ] `OSSendMessage` - Status: Partial - Notes: Circular-buffer enqueue and block/non-block modes implemented, but blocking semantics depend on stubbed thread queue wake/sleep behavior.
+- [ ] `OSSignalCond` - Status: Partial - Notes: Implemented in `src/os/OSMutex.c` as queue wake trigger, but wake semantics are limited by `OSWakeupThread` stub behavior on PC backend.
+- [ ] `OSTryLockMutex` - Status: Partial - Notes: Implemented immediate acquire/fail semantics and recursive lock increment, but lacks full SDK queue/scheduler interaction and host-level atomic wait primitives.
+- [ ] `OSUnlockMutex` - Status: Partial - Notes: Owner validation + recursive decrement + release implemented, but waiter handoff depends on stubbed wake logic.
+- [ ] `OSWaitCond` - Status: Partial - Notes: Implemented unlock/sleep/relock flow, but does not provide full SDK-equivalent atomic wait handoff due stubbed sleep/wake queue model.
 
