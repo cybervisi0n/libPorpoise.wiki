@@ -9,6 +9,7 @@ DEMO framework helpers and utility routines used by reference-style sample code.
 - Implemented: practical subset used by demos
 - Partial: less-used helper APIs
 - Missing: document as discovered
+- Matrix: [[Gfx-DEMO-API-Matrix]]
 
 ## Behavior Notes
 

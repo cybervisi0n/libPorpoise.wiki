@@ -21,6 +21,7 @@
 - [[Gfx-VI]]
 - [[Gfx-VI-API-Matrix]]
 - [[Gfx-DEMO]]
+- [[Gfx-DEMO-API-Matrix]]
 - [[Gfx-GX-Tests]]
 
 ### Demos (demos)
