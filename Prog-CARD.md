@@ -9,6 +9,7 @@ Memory card emulation for slots A/B with host directory backing.
 - Implemented: initialization/mount basics used by runtime
 - Partial: full error-code and metadata parity
 - Missing: document as discovered
+- Matrix: [[Prog-CARD-API-Matrix]]
 
 ## Behavior Notes
 

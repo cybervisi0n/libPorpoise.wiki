@@ -9,6 +9,7 @@
 - [[Prog-DVD]]
 - [[Prog-DVD-API-Matrix]]
 - [[Prog-CARD]]
+- [[Prog-CARD-API-Matrix]]
 - [[Prog-PAD]]
 
 ### Graphics APIs (gfx)
