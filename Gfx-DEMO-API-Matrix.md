@@ -1,4 +1,4 @@
-# Gfx - DEMO API Matrix
+﻿# Gfx - DEMO API Matrix
 
 Function-by-function tracking list for libPorpoise DEMO framework coverage.
 
@@ -9,20 +9,20 @@ Legend:
 
 ## Demo API
 
-- [ ] `DEMOInit` - Status: Untriaged - Notes: 
-- [ ] `DEMOBeforeRender` - Status: Untriaged - Notes: 
-- [ ] `DEMODoneRender` - Status: Untriaged - Notes: 
-- [ ] `DEMOSwapBuffers` - Status: Untriaged - Notes: 
-- [ ] `DEMOGetRenderMode` - Status: Untriaged - Notes: 
-- [ ] `DEMOGetCurrentBuffer` - Status: Untriaged - Notes: 
-- [ ] `DEMOSetTevColorIn` - Status: Untriaged - Notes: 
-- [ ] `DEMOSetTevOp` - Status: Untriaged - Notes: 
-- [ ] `DEMOEnableBypassWorkaround` - Status: Untriaged - Notes: 
+- [ ] `DEMOInit` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMOBeforeRender` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMODoneRender` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMOSwapBuffers` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMOGetRenderMode` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMOGetCurrentBuffer` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `DEMOSetTevColorIn` - Status: Missing - Notes: No symbol found for: DEMOSetTevColorIn (first-pass scan include/src).
+- [ ] `DEMOSetTevOp` - Status: Missing - Notes: No symbol found for: DEMOSetTevOp (first-pass scan include/src).
+- [ ] `DEMOEnableBypassWorkaround` - Status: Missing - Notes: No symbol found for: DEMOEnableBypassWorkaround (first-pass scan include/src).
 
 ## DEMO Font
 
-- [ ] `DEMO Font` - Status: Untriaged - Notes: Subsystem-level coverage tracking.
+- [ ] `DEMO Font` - Status: Untriaged - Notes: Family/subsystem item; manual triage required.
 
 ## DEMO Pad
 
-- [ ] `DEMO Pad` - Status: Untriaged - Notes: Subsystem-level coverage tracking.
+- [ ] `DEMO Pad` - Status: Untriaged - Notes: Family/subsystem item; manual triage required.
