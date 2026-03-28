@@ -9,14 +9,14 @@ Legend:
 
 ## Address Conversion
 
-- [ ] `OSPhysicalToCached` - Status: Untriaged - Notes: 
-- [ ] `OSPhysicalToUncached` - Status: Untriaged - Notes: 
-- [ ] `OSCachedToPhysical` - Status: Untriaged - Notes: 
-- [ ] `OSUncachedToPhysical` - Status: Untriaged - Notes: 
-- [ ] `OSCachedToUncached` - Status: Untriaged - Notes: 
-- [ ] `OSUncachedToCached` - Status: Untriaged - Notes: 
-- [ ] `OSRoundUp32B` - Status: Untriaged - Notes: 
-- [ ] `OSRoundDown32B` - Status: Untriaged - Notes: 
+- [ ] `OSPhysicalToCached` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSPhysicalToUncached` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSCachedToPhysical` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSUncachedToPhysical` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSCachedToUncached` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSUncachedToCached` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h` (address base conversion).
+- [ ] `OSRoundUp32B` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h`.
+- [ ] `OSRoundDown32B` - Status: Implemented - Notes: Macro implemented in `include/dolphin/os/OSUtil.h`.
 
 ## Alarm
 
