@@ -125,12 +125,12 @@ Legend:
 
 ## Stopwatch
 
-- [ ] `OSInitStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSStartStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSStopStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSCheckStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSResetStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSDumpStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSInitStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; initializes `OSStopwatch` state and sets stopwatch name.
+- [ ] `OSStartStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; starts timing interval from current `OSGetTime()` when not already running.
+- [ ] `OSStopStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; closes current interval and updates total/min/max/last/hits statistics.
+- [ ] `OSCheckStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; returns accumulated total and includes current active interval when running.
+- [ ] `OSResetStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; clears stopwatch statistics while preserving name.
+- [ ] `OSDumpStopwatch` - Status: Implemented - Notes: Implemented in `src/os/OSStopwatch.c`; prints stopwatch stats to debug channel (ticks plus converted micro/milliseconds).
 
 ## Synchronization
 
