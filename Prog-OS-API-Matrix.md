@@ -27,12 +27,12 @@ Legend:
 
 ## Arena
 
-- [ ] `OSAllocFromArenaHi` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSAllocFromArenaLo` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSGetArenaHi` - Status: Untriaged - Notes: 
-- [ ] `OSGetArenaLo` - Status: Untriaged - Notes: 
-- [ ] `OSSetArenaHi` - Status: Untriaged - Notes: 
-- [ ] `OSSetArenaLo` - Status: Untriaged - Notes: 
+- [ ] `OSAllocFromArenaHi` - Status: Implemented - Notes: Implemented in `src/os/OS.c`; alignment-aware high-end bump allocator using `uintptr_t` math, returns `NULL` on unset arena or out-of-space.
+- [ ] `OSAllocFromArenaLo` - Status: Implemented - Notes: Implemented in `src/os/OS.c`; alignment-aware low-end bump allocator using `uintptr_t` math, returns `NULL` on unset arena or out-of-space.
+- [ ] `OSGetArenaHi` - Status: Implemented - Notes: Implemented in `src/os/OS.c` (returns current default arena high pointer).
+- [ ] `OSGetArenaLo` - Status: Implemented - Notes: Implemented in `src/os/OS.c` (returns current default arena low pointer).
+- [ ] `OSSetArenaHi` - Status: Implemented - Notes: Implemented in `src/os/OS.c` (sets default arena high pointer).
+- [ ] `OSSetArenaLo` - Status: Implemented - Notes: Implemented in `src/os/OS.c` (sets default arena low pointer).
 
 ## Cache
 
