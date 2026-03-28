@@ -9,6 +9,7 @@ Controller input mapping and polling for desktop/gamepad devices.
 - Implemented: primary pad polling/buttons/sticks used by demos and Pikmin
 - Partial: exact deadzone/scaling parity and multi-device edge cases
 - Missing: document as discovered
+- Matrix: [[Prog-PAD-API-Matrix]]
 
 ## Behavior Notes
 

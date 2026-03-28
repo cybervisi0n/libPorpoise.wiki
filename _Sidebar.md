@@ -11,6 +11,7 @@
 - [[Prog-CARD]]
 - [[Prog-CARD-API-Matrix]]
 - [[Prog-PAD]]
+- [[Prog-PAD-API-Matrix]]
 
 ### Graphics APIs (gfx)
 - [[Gfx-GX]]
