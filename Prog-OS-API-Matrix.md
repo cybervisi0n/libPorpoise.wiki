@@ -93,9 +93,9 @@ Legend:
 
 ## Interrupt
 
-- [ ] `OSDisableInterrupts` - Status: Untriaged - Notes: 
-- [ ] `OSEnableInterrupts` - Status: Untriaged - Notes: 
-- [ ] `OSRestoreInterrupts` - Status: Untriaged - Notes: 
+- [ ] `OSDisableInterrupts` - Status: Implemented - Notes: Implemented in `src/os/OSInterrupt.c`; returns previous interrupt-enabled state and updates PC-side tracked interrupt flag (hardware IRQs cannot be disabled from user mode).
+- [ ] `OSEnableInterrupts` - Status: Implemented - Notes: Implemented in `src/os/OSInterrupt.c`; returns previous state and sets PC-side tracked interrupt flag to enabled.
+- [ ] `OSRestoreInterrupts` - Status: Implemented - Notes: Implemented in `src/os/OSInterrupt.c`; restores tracked interrupt state from provided level (non-zero normalized to enabled), returns previous state.
 
 ## Memory Allocation
 
