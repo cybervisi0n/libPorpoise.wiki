@@ -36,28 +36,28 @@ Legend:
 
 ## Cache
 
-- [ ] `DCFlushRange` - Status: Untriaged - Notes: 
-- [ ] `DCFlushRangeNoSync` - Status: Untriaged - Notes: 
-- [ ] `DCFreeze` - Status: Untriaged - Notes: 
-- [ ] `DCInvalidateRange` - Status: Untriaged - Notes: 
-- [ ] `DCStoreRange` - Status: Untriaged - Notes: 
-- [ ] `DCStoreRangeNoSync` - Status: Untriaged - Notes: 
-- [ ] `DCTouchRange` - Status: Untriaged - Notes: 
-- [ ] `DCUnfreeze` - Status: Untriaged - Notes: 
-- [ ] `DCZeroRange` - Status: Untriaged - Notes: 
-- [ ] `ICFreeze` - Status: Untriaged - Notes: 
-- [ ] `ICInvalidateRange` - Status: Untriaged - Notes: 
-- [ ] `ICUnfreeze` - Status: Untriaged - Notes: 
-- [ ] `LCDisable` - Status: Untriaged - Notes: 
-- [ ] `LCEnable` - Status: Untriaged - Notes: 
-- [ ] `LCGetBase` - Status: Untriaged - Notes: 
-- [ ] `LCFlushQueue` - Status: Untriaged - Notes: 
-- [ ] `LCLoadBlocks` - Status: Untriaged - Notes: 
-- [ ] `LCLoadData` - Status: Untriaged - Notes: 
-- [ ] `LCQueueLength` - Status: Untriaged - Notes: 
-- [ ] `LCQueueWait` - Status: Untriaged - Notes: 
-- [ ] `LCStoreBlocks` - Status: Untriaged - Notes: 
-- [ ] `LCStoreData` - Status: Untriaged - Notes: 
+- [ ] `DCFlushRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op (API-compatible cache flush stub).
+- [ ] `DCFlushRangeNoSync` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCFreeze` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCInvalidateRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCStoreRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCStoreRangeNoSync` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCTouchRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op prefetch stub.
+- [ ] `DCUnfreeze` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `DCZeroRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; zeros 32-byte aligned range via `memset` using `uintptr_t`-safe alignment math.
+- [ ] `ICFreeze` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `ICInvalidateRange` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op with platform-hook comments for future instruction-cache flushing.
+- [ ] `ICUnfreeze` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c` as PC no-op.
+- [ ] `LCDisable` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; disables locked-cache state and Gecko locked-cache flag (when enabled).
+- [ ] `LCEnable` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; enables locked-cache state and Gecko locked-cache flag (when enabled).
+- [ ] `LCGetBase` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSCache.h` (`((void*)LC_BASE)`).
+- [ ] `LCFlushQueue` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; instantaneous no-op on PC.
+- [ ] `LCLoadBlocks` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; Gecko-memory-backed LC DMA copy when `PORPOISE_USE_GECKO_MEMORY` and LC enabled, otherwise no-op.
+- [ ] `LCLoadData` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; batched wrapper over `LCLoadBlocks` (up to 128 blocks/transaction), `uintptr_t`-safe pointer stepping.
+- [ ] `LCQueueLength` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; returns `0` on PC backend.
+- [ ] `LCQueueWait` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; no-op wait on PC backend.
+- [ ] `LCStoreBlocks` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; Gecko-memory-backed LC DMA copy-out when `PORPOISE_USE_GECKO_MEMORY` and LC enabled, otherwise no-op.
+- [ ] `LCStoreData` - Status: Implemented - Notes: Implemented in `src/os/OSCache.c`; batched wrapper over `LCStoreBlocks`, `uintptr_t`-safe pointer stepping.
 
 ## Error
 
