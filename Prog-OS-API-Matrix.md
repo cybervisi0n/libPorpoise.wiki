@@ -81,8 +81,8 @@ Legend:
 
 ## Idle Function
 
-- [ ] `OSGetIdleFunction` - Status: Untriaged - Notes: 
-- [ ] `OSSetIdleFunction` - Status: Untriaged - Notes: 
+- [ ] `OSGetIdleFunction` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; returns active idle thread pointer, and returns `NULL` once the idle function thread completes.
+- [ ] `OSSetIdleFunction` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; creates low-priority idle thread, fails (`NULL`) if previous idle function is still active, and supports cancel via `idleFunction == NULL`.
 
 ## Initialization
 
