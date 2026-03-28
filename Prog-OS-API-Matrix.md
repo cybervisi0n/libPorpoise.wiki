@@ -99,18 +99,18 @@ Legend:
 
 ## Memory Allocation
 
-- [ ] `OSAddToHeap` - Status: Untriaged - Notes: 
-- [ ] `OSAlloc` - Status: Untriaged - Notes: 
-- [ ] `OSAllocFixed` - Status: Untriaged - Notes: 
-- [ ] `OSAllocFromHeap` - Status: Untriaged - Notes: 
-- [ ] `OSCheckHeap` - Status: Untriaged - Notes: 
-- [ ] `OSCreateHeap` - Status: Untriaged - Notes: 
-- [ ] `OSDestroyHeap` - Status: Untriaged - Notes: 
-- [ ] `OSDumpHeap` - Status: Untriaged - Notes: 
-- [ ] `OSFree` - Status: Untriaged - Notes: 
-- [ ] `OSFreeToHeap` - Status: Untriaged - Notes: 
-- [ ] `OSInitAlloc` - Status: Untriaged - Notes: 
-- [ ] `OSSetCurrentHeap` - Status: Untriaged - Notes: 
+- [ ] `OSAddToHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; validates heap/range, aligns boundaries, adds non-contiguous ranges, and coalesces via free-list insertion.
+- [ ] `OSAlloc` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSAlloc.h` (`OSAllocFromHeap(__OSCurrHeap, size)`).
+- [ ] `OSAllocFixed` - Status: Partial - Notes: Implemented in `src/os/OSAlloc.c`; validates/fences fixed ranges and carves overlaps, but overlap splitting path is explicitly simplified and not a full SDK-equivalent splitter.
+- [ ] `OSAllocFromHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; first-fit allocation with 32-byte alignment, split/coalesce-compatible cells, `NULL` on OOM, and lazy default-heap bootstrap for ports/demos without explicit setup.
+- [ ] `OSCheckHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; validates list structure/range/alignment/size accounting and returns free bytes (or `-1` on corruption).
+- [ ] `OSCreateHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; allocates an inactive descriptor, aligns bounds, initializes a single initial free cell, returns heap handle or `-1`.
+- [ ] `OSDestroyHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; deactivates heap descriptor, logs leaked-byte warning when not fully freed, and clears current heap if it was destroyed.
+- [ ] `OSDumpHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; emits diagnostic dump of heap totals and allocated/free cell lists.
+- [ ] `OSFree` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSAlloc.h` (`OSFreeToHeap(__OSCurrHeap, ptr)`).
+- [ ] `OSFreeToHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; validates heap handle, pointer range/alignment, allocation ownership, then returns block to free list with coalescing.
+- [ ] `OSInitAlloc` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; initializes descriptor table and arena bounds, with PC-port extension that auto-creates a default arena when `NULL` bounds are provided.
+- [ ] `OSSetCurrentHeap` - Status: Implemented - Notes: Implemented in `src/os/OSAlloc.c`; switches current heap with active-handle validation and returns previous heap handle.
 
 ## Reset Button
 
