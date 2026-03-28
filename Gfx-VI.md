@@ -9,6 +9,7 @@ Video interface emulation, window lifecycle, retrace timing, present path.
 - Implemented: window/context creation, retrace timing, present loop integration
 - Partial: strict timing parity and some event-edge semantics
 - Missing: document as discovered
+- Matrix: [[Gfx-VI-API-Matrix]]
 
 ## Behavior Notes
 

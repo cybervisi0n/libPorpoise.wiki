@@ -19,6 +19,7 @@
 - [[Gfx-MTX]]
 - [[Gfx-MTX-API-Matrix]]
 - [[Gfx-VI]]
+- [[Gfx-VI-API-Matrix]]
 - [[Gfx-DEMO]]
 - [[Gfx-GX-Tests]]
 
