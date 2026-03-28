@@ -138,17 +138,17 @@ Legend:
 
 ## Time
 
-- [ ] `OSGetTime` - Status: Untriaged - Notes: 
-- [ ] `OSGetTick` - Status: Untriaged - Notes: 
-- [ ] `OSTicksToCycles` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSTicksToSeconds` - Status: Untriaged - Notes: 
-- [ ] `OSTicksToMilliseconds` - Status: Untriaged - Notes: 
-- [ ] `OSTicksToMicroseconds` - Status: Untriaged - Notes: 
-- [ ] `OSTicksToNanoseconds` - Status: Untriaged - Notes: 
-- [ ] `OSSecondsToTicks` - Status: Untriaged - Notes: 
-- [ ] `OSMillisecondsToTicks` - Status: Untriaged - Notes: 
-- [ ] `OSMicrosecondsToTicks` - Status: Untriaged - Notes: 
-- [ ] `OSNanosecondsToTicks` - Status: Untriaged - Notes: 
+- [ ] `OSGetTime` - Status: Implemented - Notes: Implemented in `src/os/OSTime.c`; returns monotonic tick count (40.5 MHz domain) from host high-resolution timer.
+- [ ] `OSGetTick` - Status: Implemented - Notes: Implemented in `src/os/OSTime.c`; returns low 32 bits of `OSGetTime()`.
+- [ ] `OSTicksToCycles` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h` (`(ticks) * (OS_CORE_CLOCK / OS_TIMER_CLOCK)`).
+- [ ] `OSTicksToSeconds` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSTicksToMilliseconds` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSTicksToMicroseconds` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSTicksToNanoseconds` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h` (SDK-style integer conversion).
+- [ ] `OSSecondsToTicks` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSMillisecondsToTicks` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSMicrosecondsToTicks` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h`.
+- [ ] `OSNanosecondsToTicks` - Status: Implemented - Notes: Implemented as macro in `include/dolphin/os/OSTime.h` (SDK-style integer conversion).
 
 ## Thread
 
