@@ -9,6 +9,7 @@ Matrix/vector math utilities and transforms consumed by GX and game code.
 - Implemented: core matrix/vector operations in active use
 - Partial: verify all niche operations and numeric parity details
 - Missing: document as discovered
+- Matrix: [[Gfx-MTX-API-Matrix]]
 
 ## Behavior Notes
 
