@@ -152,25 +152,25 @@ Legend:
 
 ## Thread
 
-- [ ] `OSCancelThread` - Status: Untriaged - Notes: 
-- [ ] `OSCheckActiveThreads` - Status: Untriaged - Notes: 
-- [ ] `OSCreateThread` - Status: Untriaged - Notes: 
-- [ ] `OSDetachThread` - Status: Untriaged - Notes: 
-- [ ] `OSDisableScheduler` - Status: Untriaged - Notes: 
-- [ ] `OSEnableScheduler` - Status: Untriaged - Notes: 
-- [ ] `OSExitThread` - Status: Untriaged - Notes: 
-- [ ] `OSGetCurrentThread` - Status: Untriaged - Notes: 
-- [ ] `OSGetThreadPriority` - Status: Untriaged - Notes: 
-- [ ] `OSInitThreadQueue` - Status: Untriaged - Notes: 
-- [ ] `OSIsThreadSuspended` - Status: Untriaged - Notes: 
-- [ ] `OSIsThreadTerminated` - Status: Untriaged - Notes: 
-- [ ] `OSJoinThread` - Status: Untriaged - Notes: 
-- [ ] `OSResumeThread` - Status: Untriaged - Notes: 
-- [ ] `OSSetThreadPriority` - Status: Untriaged - Notes: 
-- [ ] `OSSleepThread` - Status: Untriaged - Notes: 
-- [ ] `OSSuspendThread` - Status: Untriaged - Notes: 
-- [ ] `OSWakeupThread` - Status: Untriaged - Notes: 
-- [ ] `OSYieldThread` - Status: Untriaged - Notes: 
+- [ ] `OSCancelThread` - Status: Partial - Notes: Implemented in `src/os/OSThread.c` via force-cancel (`TerminateThread` / `pthread_cancel`), but queue/mutex cleanup semantics differ from SDK.
+- [ ] `OSCheckActiveThreads` - Status: Stub - Notes: Stubbed in `src/os/OSThread.c`; currently returns constant `1` instead of sweeping active queues and validating stacks.
+- [ ] `OSCreateThread` - Status: Partial - Notes: Implemented in `src/os/OSThread.c` with PC thread wrapper and suspend-count start, but not full SDK scheduler/run-queue behavior.
+- [ ] `OSDetachThread` - Status: Partial - Notes: Implemented attribute set + platform detach path, but joinability/lifecycle semantics are not fully SDK-equivalent.
+- [ ] `OSDisableScheduler` - Status: Partial - Notes: Implemented as nested counter only; cannot actually stop host OS scheduling on PC backend.
+- [ ] `OSEnableScheduler` - Status: Partial - Notes: Implemented as nested counter decrement; does not re-enable a real paused scheduler on PC backend.
+- [ ] `OSExitThread` - Status: Partial - Notes: Implemented state/return-value update and join wake, but does not hard-terminate execution context like SDK `OSExitThread`.
+- [ ] `OSGetCurrentThread` - Status: Partial - Notes: Implemented in `src/os/OSThread.c` with per-thread TLS for libPorpoise-created threads plus main-thread fallback; foreign/unmanaged host threads may fall back to global current thread.
+- [ ] `OSGetThreadPriority` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; returns stored thread priority.
+- [ ] `OSInitThreadQueue` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; initializes queue head/tail.
+- [ ] `OSIsThreadSuspended` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; checks suspend count > 0.
+- [ ] `OSIsThreadTerminated` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c`; checks thread state `OS_THREAD_STATE_MORIBUND`.
+- [ ] `OSJoinThread` - Status: Partial - Notes: Implemented wait/join flow, but blocking relies on simplified sleep queue behavior (no full SDK queue scheduler semantics).
+- [ ] `OSResumeThread` - Status: Partial - Notes: Implemented suspend-count decrement and initial start, but cannot truly resume a host thread suspended mid-execution.
+- [ ] `OSSetThreadPriority` - Status: Partial - Notes: Implemented with priority storage + coarse host mapping; not full Dolphin scheduler priority semantics.
+- [ ] `OSSleepThread` - Status: Stub - Notes: Stubbed in `src/os/OSThread.c` as short timed sleep; does not enqueue/dequeue thread in SDK wait queues.
+- [ ] `OSSuspendThread` - Status: Partial - Notes: Implemented suspend-count increment only; cannot forcibly suspend already running host thread.
+- [ ] `OSWakeupThread` - Status: Stub - Notes: Stubbed in `src/os/OSThread.c`; queue wake semantics are not implemented.
+- [ ] `OSYieldThread` - Status: Implemented - Notes: Implemented in `src/os/OSThread.c` via host scheduler yield (`Sleep(0)` / `sched_yield`).
 
 ## Thread Synchronization
 
