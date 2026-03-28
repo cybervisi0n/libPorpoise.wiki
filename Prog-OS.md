@@ -46,3 +46,12 @@ Core OS services used by libPorpoise and demos: threads, alarms, message queues,
 ## API Matrix
 
 - Full tracking checklist: [[Prog-OS-API-Matrix]]
+
+
+## First-pass Matrix Scan
+
+- Functions listed in matrix: 128
+- Symbol-present in src/os + include/dolphin/os: 107
+- Marked Missing by first-pass scan: 21
+- Note: this is symbol-presence triage, not full behavior parity verification.
+

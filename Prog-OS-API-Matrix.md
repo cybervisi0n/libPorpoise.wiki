@@ -27,8 +27,8 @@ Legend:
 
 ## Arena
 
-- [ ] `OSAllocFromArenaHi` - Status: Untriaged - Notes: 
-- [ ] `OSAllocFromArenaLo` - Status: Untriaged - Notes: 
+- [ ] `OSAllocFromArenaHi` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSAllocFromArenaLo` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 - [ ] `OSGetArenaHi` - Status: Untriaged - Notes: 
 - [ ] `OSGetArenaLo` - Status: Untriaged - Notes: 
 - [ ] `OSSetArenaHi` - Status: Untriaged - Notes: 
@@ -69,15 +69,15 @@ Legend:
 
 ## FastCast
 
-- [ ] `OSf32tos16` - Status: Untriaged - Notes: 
-- [ ] `OSf32tos8` - Status: Untriaged - Notes: 
-- [ ] `OSf32tou16` - Status: Untriaged - Notes: 
-- [ ] `OSf32tou8` - Status: Untriaged - Notes: 
-- [ ] `OSInitFastCast` - Status: Untriaged - Notes: 
-- [ ] `OSs16tof32` - Status: Untriaged - Notes: 
-- [ ] `OSs8tof32` - Status: Untriaged - Notes: 
-- [ ] `OSu16tof32` - Status: Untriaged - Notes: 
-- [ ] `OSu8tof32` - Status: Untriaged - Notes: 
+- [ ] `OSf32tos16` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSf32tos8` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSf32tou16` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSf32tou8` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSInitFastCast` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSs16tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSs8tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSu16tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSu8tof32` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 
 ## Idle Function
 
@@ -88,8 +88,8 @@ Legend:
 
 - [ ] `OSGetConsoleType` - Status: Untriaged - Notes: 
 - [ ] `OSInit` - Status: Untriaged - Notes: 
-- [ ] `OSGetPhysicalMemSize` - Status: Untriaged - Notes: 
-- [ ] `OSGetConsoleSimulatedMemSize` - Status: Untriaged - Notes: 
+- [ ] `OSGetPhysicalMemSize` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSGetConsoleSimulatedMemSize` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 
 ## Interrupt
 
@@ -125,22 +125,22 @@ Legend:
 
 ## Stopwatch
 
-- [ ] `OSInitStopwatch` - Status: Untriaged - Notes: 
-- [ ] `OSStartStopwatch` - Status: Untriaged - Notes: 
-- [ ] `OSStopStopwatch` - Status: Untriaged - Notes: 
-- [ ] `OSCheckStopwatch` - Status: Untriaged - Notes: 
-- [ ] `OSResetStopwatch` - Status: Untriaged - Notes: 
-- [ ] `OSDumpStopwatch` - Status: Untriaged - Notes: 
+- [ ] `OSInitStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSStartStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSStopStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSCheckStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSResetStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSDumpStopwatch` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 
 ## Synchronization
 
-- [ ] `PPCSync` - Status: Untriaged - Notes: 
+- [ ] `PPCSync` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 
 ## Time
 
 - [ ] `OSGetTime` - Status: Untriaged - Notes: 
 - [ ] `OSGetTick` - Status: Untriaged - Notes: 
-- [ ] `OSTicksToCycles` - Status: Untriaged - Notes: 
+- [ ] `OSTicksToCycles` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
 - [ ] `OSTicksToSeconds` - Status: Untriaged - Notes: 
 - [ ] `OSTicksToMilliseconds` - Status: Untriaged - Notes: 
 - [ ] `OSTicksToMicroseconds` - Status: Untriaged - Notes: 
@@ -185,3 +185,4 @@ Legend:
 - [ ] `OSTryLockMutex` - Status: Untriaged - Notes: 
 - [ ] `OSUnlockMutex` - Status: Untriaged - Notes: 
 - [ ] `OSWaitCond` - Status: Untriaged - Notes: 
+
