@@ -134,7 +134,7 @@ Legend:
 
 ## Synchronization
 
-- [ ] `PPCSync` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `PPCSync` - Status: Implemented - Notes: Implemented in `src/base/PPCArch.c` (declared in `include/dolphin/base/PPCArch.h`); first-pass scan missed it because it lives under base, not `src/os`. PC backend now issues a full host memory fence (`MemoryBarrier` / `__sync_synchronize`) to approximate PPC `sync`.
 
 ## Time
 
