@@ -9,6 +9,7 @@ Disc/filesystem emulation for host files (`files/` root), open/read/seek behavio
 - Implemented: core file open/read paths used by demos and Pikmin
 - Partial: path aliasing/fallback behavior and some failure-mode parity
 - Missing: document as discovered
+- Matrix: [[Prog-DVD-API-Matrix]]
 
 ## Behavior Notes
 
