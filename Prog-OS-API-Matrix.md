@@ -86,10 +86,10 @@ Legend:
 
 ## Initialization
 
-- [ ] `OSGetConsoleType` - Status: Untriaged - Notes: 
-- [ ] `OSInit` - Status: Untriaged - Notes: 
-- [ ] `OSGetPhysicalMemSize` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
-- [ ] `OSGetConsoleSimulatedMemSize` - Status: Missing - Notes: No symbol found in src/os + include/dolphin/os (first-pass scan).
+- [ ] `OSGetConsoleType` - Status: Implemented - Notes: Implemented in `src/os/OS.c`; returns PC-port console identifier (`0x10000000`).
+- [ ] `OSInit` - Status: Implemented - Notes: Implemented in `src/os/OS.c`; one-time OS bootstrap (thread init, arena defaults, startup reporting).
+- [ ] `OSGetPhysicalMemSize` - Status: Implemented - Notes: Implemented in `src/os/OSMemory.c` as legacy MEM1 wrapper (`OSGetPhysicalMem1Size`), currently returns 24 MB.
+- [ ] `OSGetConsoleSimulatedMemSize` - Status: Implemented - Notes: Implemented in `src/os/OSMemory.c` as legacy simulated-MEM1 wrapper (`OSGetConsoleSimulatedMem1Size`), currently returns 24 MB.
 
 ## Interrupt
 
