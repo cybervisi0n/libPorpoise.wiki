@@ -1,4 +1,4 @@
-# Prog - CARD API Matrix
+﻿# Prog - CARD API Matrix
 
 Function-by-function tracking list for libPorpoise CARD subsystem coverage.
 
@@ -9,42 +9,42 @@ Legend:
 
 ## CARD Subsystem
 
-- [ ] `Introduction` - Status: Untriaged - Notes: Subsystem-level behavior and parity notes.
+- [ ] `Introduction` - Status: Untriaged - Notes: Family/subsystem item; manual triage required.
 
 ## Functions
 
-- [ ] `CARDCheck` - Status: Untriaged - Notes: 
-- [ ] `CARDCheckAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDClose` - Status: Untriaged - Notes: 
-- [ ] `CARDCreate` - Status: Untriaged - Notes: 
-- [ ] `CARDCreateAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDDelete` - Status: Untriaged - Notes: 
-- [ ] `CARDDeleteAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDFastDelete` - Status: Untriaged - Notes: 
-- [ ] `CARDFastDeleteAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDFastOpen` - Status: Untriaged - Notes: 
-- [ ] `CARDFormat` - Status: Untriaged - Notes: 
-- [ ] `CARDFormatAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDFreeBlocks` - Status: Untriaged - Notes: 
-- [ ] `CARDGetEncoding` - Status: Untriaged - Notes: 
-- [ ] `CARDGetFileNo` - Status: Untriaged - Notes: 
-- [ ] `CARDGetResultCode` - Status: Untriaged - Notes: 
-- [ ] `CARDGetStatus` - Status: Untriaged - Notes: 
-- [ ] `CARDInit` - Status: Untriaged - Notes: 
-- [ ] `CARDMount` - Status: Untriaged - Notes: 
-- [ ] `CARDMountAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDOpen` - Status: Untriaged - Notes: 
-- [ ] `CARDProbe` - Status: Untriaged - Notes: 
-- [ ] `CARDRead` - Status: Untriaged - Notes: 
-- [ ] `CARDReadAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDRename` - Status: Untriaged - Notes: 
-- [ ] `CARDRenameAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDSetStatus` - Status: Untriaged - Notes: 
-- [ ] `CARDSetStatusAsync` - Status: Untriaged - Notes: 
-- [ ] `CARDUnmount` - Status: Untriaged - Notes: 
-- [ ] `CARDWrite` - Status: Untriaged - Notes: 
-- [ ] `CARDWriteAsync` - Status: Untriaged - Notes: 
+- [ ] `CARDCheck` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDCheckAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDClose` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDCreate` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDCreateAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDDelete` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDDeleteAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFastDelete` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFastDeleteAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFastOpen` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFormat` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFormatAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDFreeBlocks` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDGetEncoding` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDGetFileNo` - Status: Missing - Notes: No symbol found for: CARDGetFileNo (first-pass scan include/src).
+- [ ] `CARDGetResultCode` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDGetStatus` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDInit` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDMount` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDMountAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDOpen` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDProbe` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDRead` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDReadAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDRename` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDRenameAsync` - Status: Missing - Notes: No symbol found for: CARDRenameAsync (first-pass scan include/src).
+- [ ] `CARDSetStatus` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDSetStatusAsync` - Status: Missing - Notes: No symbol found for: CARDSetStatusAsync (first-pass scan include/src).
+- [ ] `CARDUnmount` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDWrite` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [ ] `CARDWriteAsync` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
 
 ## Data Structure
 
-- [ ] `CARDStat` - Status: Untriaged - Notes: Field layout and semantics parity.
+- [ ] `CARDStat` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
