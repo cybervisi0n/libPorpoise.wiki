@@ -119,9 +119,9 @@ Legend:
 
 ## Stack
 
-- [ ] `OSGetStackPointer` - Status: Untriaged - Notes: 
-- [ ] `OSSwitchFiber` - Status: Untriaged - Notes: 
-- [ ] `OSSwitchStack` - Status: Untriaged - Notes: 
+- [ ] `OSGetStackPointer` - Status: Partial - Notes: Implemented in `src/os/OSContext.c` as best-effort PC stack-address approximation via compiler intrinsics (`_AddressOfReturnAddress` / `__builtin_frame_address`), not exact hardware PPC r1 semantics.
+- [ ] `OSSwitchFiber` - Status: Stub - Notes: Stubbed in `src/os/OSContext.c`; logs warning and returns without true stack/fiber switch on PC backend.
+- [ ] `OSSwitchStack` - Status: Stub - Notes: Stubbed in `src/os/OSContext.c`; logs warning and does not perform real stack register swap on PC backend.
 
 ## Stopwatch
 
