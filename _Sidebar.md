@@ -16,6 +16,7 @@
 ### Graphics APIs (gfx)
 - [[Gfx-GX]]
 - [[Gfx-GX-API-Matrix]]
+- [[Gfx-GX-Function-Pages]]
 - [[Gfx-MTX]]
 - [[Gfx-MTX-API-Matrix]]
 - [[Gfx-VI]]

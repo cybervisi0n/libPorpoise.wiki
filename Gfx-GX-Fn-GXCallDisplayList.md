@@ -1,0 +1,46 @@
+# GXCallDisplayList
+
+- Category: `Display List`
+- Matrix Status: `Partial`
+- Matrix Notes: Verified required 32-byte alignment/length checks and non-nested guard; execution path supports recorded custom ops plus a substantial raw-command decode path, but not the full hardware command space.
+- Matrix Link: [[Gfx-GX-API-Matrix]]
+
+## Official SDK (Reference)
+
+- Manual root: `reference/rvlsdk/man/en_US/gx`
+- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
+- Notes:
+  - [ ] Confirm official signature/prototype
+  - [ ] Confirm documented side effects (register/state updates)
+  - [ ] Confirm special behavior and edge cases from manual
+
+## libPorpoise Implementation
+
+- Runtime implementation area: `src/gx`
+- Public API surface: `include/dolphin/gx`
+- Notes:
+  - [ ] Confirm API signature matches SDK
+  - [ ] Confirm state writes match SDK semantics
+  - [ ] Confirm backend behavior in PC renderer path
+
+## SDK vs Porpoise Diff
+
+- Signature parity:
+  - SDK:
+  - Porpoise:
+- Behavioral parity:
+  - SDK:
+  - Porpoise:
+- Known divergence:
+  - 
+
+## Validation Checklist
+
+- [ ] GX demo coverage checked
+- [ ] Pikmin usage path checked
+- [ ] Matrix status updated if needed
+- [ ] Notes updated with concrete file/function references
+
+## Working Notes
+
+- 

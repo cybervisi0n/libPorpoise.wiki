@@ -10,6 +10,7 @@ Primary GX emulation layer: state, transforms, lighting, TEV, textures, display 
 - Partial: exact parity for some TEV/lighting/depth edge cases
 - Missing: uncommon paths not yet exercised
 - Matrix: [[Gfx-GX-API-Matrix]]
+- Function pages: [[Gfx-GX-Function-Pages]]
 
 ## Behavior Notes
 
