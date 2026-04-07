@@ -1,46 +1,57 @@
 # GXSetTexCoordGen
 
 - Category: `Texture Coordinate Generation`
-- Matrix Status: `Implemented`
-- Matrix Notes: Symbol found in include/src (first-pass scan).
+- Matrix Status: `Partial`
+- Matrix Notes: Wrapper semantics match SDK (`normalize=GX_FALSE`, `postmtx=GX_PTIDENTITY`) and runtime routes texgen through documented argument domains with per-vertex `TEXnMTXIDX` override support; regular, SRTG, and emboss-style bump paths are active, with remaining edge-case divergence called out below.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Geometry/GXSetTexCoordGen.html`
+- Reference source: `reference/gx/GXAttr.c` and API surface in `reference/gx/GXGeometry.h`
+- SDK behavior:
+  - Signature: `void GXSetTexCoordGen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx)`.
+  - On GX rev2-style paths, this is a convenience wrapper over `GXSetTexCoordGen2(..., GX_FALSE, GX_PTIDENTITY)`.
+  - Used to configure transform texgens, bump texgens, and color-based texgen (`GX_TG_SRTG`) for sequential texcoord outputs.
+  - Manual emulator note: partial support; bump mapping is not supported in emulator.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXGeometry.h`
+- Runtime path used: `src/gx/pc_gx.c` (`GXSetTexCoordGen2`)
+- Behavior:
+  - `GXSetTexCoordGen` is provided as inline wrapper in header:
+    - `GXSetTexCoordGen2(dst_coord, func, src_param, mtx, GX_FALSE, GX_PTIDENTITY)`.
+  - Runtime path (`GXSetTexCoordGen2`) validates `func/src_param/mtx` combinations per manual accepted-value tables before storing state.
+  - Runtime stores texgen function/source/matrix state through `GXSetTexCoordGen2` for all 8 texgens when valid.
+  - Per-vertex `GX_VA_TEXnMTXIDX` overrides are consumed by the shader path and can override fixed tex matrix selection on a texgen-by-texgen basis.
+  - Regular texgens use first-pass matrix path with post-transform identity (as expected for this wrapper).
+  - `GX_TG_SRTG` uses raster channel color (`R,G`) as generated `S,T`.
+  - `GX_TG_BUMP*` performs emboss-style offset generation from eye-space light direction and N/B/T-style basis vectors instead of pass-through behavior.
+  - Wrapper-level semantics match SDK rev2 convenience behavior.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: function API (or inline wrapper on some revisions/configs).
+  - Porpoise: inline wrapper API in public header.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: default `normalize=false` and post-transform identity when using this 4-arg API.
+  - Porpoise: same defaults via wrapper call to `GXSetTexCoordGen2`.
 - Known divergence:
-  - 
+  - SDK headers may expose external symbol form for some build variants (`GX_REV==1` / `EMU`); Porpoise currently exposes wrapper form only.
+  - Functional ordering/sequential texcoord requirements from the manual are treated as caller contract (not explicitly validated/enforced at API-call time).
+  - Emboss path is functionally correct but not guaranteed bit-exact to hardware across all tangent-handedness/content edge cases.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked
+- [x] Pikmin usage path checked
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Confirmed manual C specification and wrapper semantics.
+- Confirmed manual emulator section states partial implementation and explicitly calls out unsupported bump mapping.
+- Confirmed Porpoise wrapper and `GXSetTexCoordGen2` handoff path in header/runtime.
