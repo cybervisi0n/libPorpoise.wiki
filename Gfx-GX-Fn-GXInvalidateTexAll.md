@@ -2,45 +2,48 @@
 
 - Category: `Texture`
 - Matrix Status: `Implemented`
-- Matrix Notes: Present and intentionally no-op on PC backend (no real TMEM cache to invalidate).
+- Matrix Notes: Implemented as full PC texture-cache invalidation (all cached texture objects are evicted and active texmap bindings cleared), matching SDK intent to force texture reload.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXInvalidateTexAll.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXInvalidateTexAll`)
+- SDK behavior:
+  - Signature: `void GXInvalidateTexAll(void)`.
+  - Invalidates all TMEM texture-cache tags (hardware global invalidate path).
+  - Leaves preloaded texture data itself intact; forces cache reload on subsequent fetch.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXInvalidateTexAll`)
+- Behavior:
+  - Signature matches SDK.
+  - Flushes pending immediate primitive state before invalidate (`pc_gx_flush_if_begin_complete()`).
+  - Evicts all software texture-cache entries via `pc_gx_texture_cache_invalidate()`.
+  - Clears matching active `g_gx.gl_textures[]` bindings during eviction so stale texture IDs are not reused.
+  - Preserves external texture-pack ownership behavior (no forced deletion of external-owned GL textures).
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `GXInvalidateTexAll(void)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: global TMEM cache-tag invalidate.
+  - Porpoise: global software cache eviction and active binding reset.
 - Known divergence:
-  - 
+  - No hardware TMEM tag/timing semantics on PC backend.
+  - Preloaded-vs-cached TMEM distinction is approximated by software cache model.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- This pass replaces previous no-op behavior with explicit “force reload” semantics on PC backend.

@@ -43,4 +43,11 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXSetProjection.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Accepts matrix + projection type and updates projection state.
+  - Uses only `p0..p5` layout fields from input matrix, reconstructing implied entries for:
+    - `GX_PERSPECTIVE`: row3 uses `-1` in `[3][2]`.
+    - `GX_ORTHOGRAPHIC`: row4 uses `1` in `[3][3]`.
+  - Stores normalized type (`GX_ORTHOGRAPHIC` or fallback `GX_PERSPECTIVE`) and marks projection dirty.
+- Result: function-level parity is correct for documented matrix-layout semantics; no runtime code changes needed.

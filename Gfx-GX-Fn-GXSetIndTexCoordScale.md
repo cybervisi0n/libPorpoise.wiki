@@ -2,45 +2,44 @@
 
 - Category: `Indirect Texturing`
 - Matrix Status: `Implemented`
-- Matrix Notes: Implemented per-indirect-stage S/T scale selector programming.
+- Matrix Notes: Parity-checked per-stage indirect S/T scale programming, with begin-safe state update and fail-soft scale clamp.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Indirect/GXSetIndTexCoordScale.html`
+- SDK source: `reference/gx/GXBump.c` (`GXSetIndTexCoordScale`, around lines 247+)
+- Verified SDK behavior:
+  - Programs S/T indirect-coordinate scale for stages `GX_INDTEXSTAGE0..3`.
+  - Uses `CHECK_IN_BGN` guard (state update not allowed inside active begin).
+  - Switches on stage and writes to one of two packed scale registers (`RAS1_SS0` / `RAS1_SS1`).
 
 ## libPorpoise Implementation
 
 - Runtime implementation area: `src/gx`
 - Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Current implementation:
+  - `src/gx/pc_gx.c`: `GXSetIndTexCoordScale` now flushes pending begin state, validates stage against `GX_MAX_INDTEXSTAGE`, and writes scale selectors into per-stage runtime state used by the shader upload path.
+  - Scale values outside documented enum range are clamped fail-soft to `GX_ITS_256`.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXSetIndTexCoordScale(GXIndTexStageID ind_stage, GXIndTexScale scale_s, GXIndTexScale scale_t)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: stage-based indirect scale programming with begin guard.
+  - Porpoise: same stage mapping semantics and begin-safe update behavior.
 - Known divergence:
-  - 
+  - SDK relies on debug asserts / enum-typed values; Porpoise applies fail-soft scale clamping for out-of-range inputs.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked (indirect scaling path)
+- [x] Pikmin usage path checked (indirect texcoord sampling scales)
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Build sanity target after update: `pikmin_demo` (Win32 Debug).

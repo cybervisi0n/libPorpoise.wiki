@@ -43,4 +43,14 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/DisplayList/GXCallDisplayList.html` and SDK source in `reference/gx/GXDisplayList.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Enforces non-nested behavior (`g_pc_gx_dl.active` guard).
+  - Enforces SDK-required alignment/size constraints:
+    - `list` pointer must be 32-byte aligned and non-null.
+    - `nbytes` must be non-zero and 32-byte aligned.
+  - Flushes pending CPU-side primitive state before DL execution (`pc_gx_commit_pending_and_flush()`).
+  - Executes recorded commands via:
+    - custom-op fast path (`pc_gx_dl_try_execute_custom`)
+    - raw command decode fallback (`pc_gx_dl_execute_raw`).
+- Result: remains `Partial`, consistent with manual emulator limitations (not full hardware command-space coverage).

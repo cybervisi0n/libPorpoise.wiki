@@ -43,4 +43,9 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetVtxDescv.html` and SDK source in `reference/gx/GXAttr.c`.
+- Parity detail from SDK source:
+  - Emits a full descriptor snapshot in fixed order `GX_VA_PNMTXIDX .. GX_VA_TEX7`.
+  - Appends `GX_VA_NBT`.
+  - Terminates with `GX_VA_NULL`.
+- Runtime updated in `src/gx/pc_gx.c` to match this order and include all attributes (not only non-`GX_NONE` entries), then append `GX_VA_NULL`.

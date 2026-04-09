@@ -7,40 +7,42 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Lighting/GXGetLightDir.html`
+- Reference source: `reference/gx/GXLight.c` (`GXGetLightDir`)
+- SDK behavior:
+  - Signature (manual): `void GXGetLightDir(GXLightObj* lt_obj, f32* nx, f32* ny, f32* nz)`.
+  - Reference source stores direction internally with opposite sign in `GXInitLightDir`, then returns API-space direction by negating stored `ldir`.
+  - Getter only; no GX/XF register writes.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXGet.h`
+- Runtime implementation: `src/gx/pc_gx.c` (`GXGetLightDir`)
+- Behavior:
+  - Reads internal stored direction and returns `-stored` per component (`nx/ny/nz`).
+  - This matches SDK's API-space convention: caller sees the same direction originally passed to `GXInitLightDir`.
+  - Performs per-output null checks (`nx/ny/nz`) before writing.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK manual: `GXLightObj*`; SDK source typically uses `const GXLightObj*`.
+  - Porpoise header: `GXLightObj*`; runtime uses internal `void*` ABI-compatible implementation.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: returns API-space direction via negated stored vector.
+  - Porpoise: same sign convention (`*n = -l->n`).
 - Known divergence:
-  - 
+  - SDK-style code assumes non-null output pointers; Porpoise fail-soft allows null outputs and skips those writes.
+  - SDK debug build uses internal check macros for invalid inputs; Porpoise does not assert in this getter path.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked
+- [x] Pikmin usage path checked
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Verified sign behavior in reference `GXLight.c`: `GXInitLightDir` stores `-nx/-ny/-nz`; `GXGetLightDir` returns `-(ldir[i])`.
+- Porpoise runtime mirrors the same logic in `pc_gx.c`.

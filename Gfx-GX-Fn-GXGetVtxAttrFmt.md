@@ -43,4 +43,8 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetVtxAttrFmt.html` and SDK source in `reference/gx/GXAttr.c`.
+- Runtime parity updates in `src/gx/pc_gx.c`:
+  - NRM/NBT now return implied normal fixed-point fraction based on type (`GX_S8 -> 6`, `GX_S16 -> 14`, else `0`).
+  - Default branch now matches SDK style fallback for non-VAT attrs (`cnt=1`, `type=GX_U8`, `frac=0`).
+  - Supported VAT attrs remain `GX_VA_POS`, `GX_VA_NRM`/`GX_VA_NBT`, `GX_VA_CLR0/1`, `GX_VA_TEX0..7`.

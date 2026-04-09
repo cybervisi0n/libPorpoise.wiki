@@ -2,45 +2,49 @@
 
 - Category: `Geometry and Vertex`
 - Matrix Status: `Implemented`
-- Matrix Notes: Verified clear/reset behavior for descriptor state.
+- Matrix Notes: SDK parity pass done: clear resets descriptor state and restores default `GX_VA_POS = GX_DIRECT`.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
+- Manual page: `E:/GPT5/Porpoise_SDK/libPorpoise/reference/man/gfx/gx/Geometry/GXClearVtxDesc.html`
+- Related pages:
+  - `E:/GPT5/Porpoise_SDK/libPorpoise/reference/man/gfx/gx/Geometry/GXSetVtxDesc.html`
+  - `E:/GPT5/Porpoise_SDK/libPorpoise/reference/man/gfx/gx/Geometry/GXSetVtxDescv.html`
+- SDK source parity check area: `E:/GPT5/ACGC-PC-Port-Debug-Stuff/src/static/dolphin/gx/GXAttr.c`
 - Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+  - [x] Manual signature: `void GXClearVtxDesc(void)`.
+  - [x] Manual text says all attributes are set to `GX_NONE`.
+  - [x] Dolphin GX source implementation then explicitly sets position descriptor field to direct (`GX_VA_POS = GX_DIRECT`) and marks descriptor dirty.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
+- Runtime implementation area: `E:/GPT5/Porpoise_SDK/libPorpoise/src/gx/pc_gx.c`
+- Legacy implementation area: `E:/GPT5/Porpoise_SDK/libPorpoise/src/gx/GXGeometry.cpp`
+- Public API surface: `E:/GPT5/Porpoise_SDK/libPorpoise/include/dolphin/gx/GXGeometry.h`
 - Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+  - [x] Signature matches SDK.
+  - [x] ACPC/GX backend clears descriptor table and restores `GX_VA_POS = GX_DIRECT`.
+  - [x] Legacy backend mirrors the same default restore.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXClearVtxDesc(void)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK source: clears descriptor state and leaves `GX_VA_POS` direct-enabled.
+  - Porpoise: same in both backends.
 - Known divergence:
-  - 
+  - Manual prose says "all attributes to `GX_NONE`", but Dolphin source keeps position direct as post-clear default. Porpoise follows source/runtime behavior for compatibility.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status/notes updated
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- SDK source reference lines: `GXAttr.c` around `GXClearVtxDesc` show `vcdLo` reset plus POS field set.

@@ -28,6 +28,10 @@
   - Regular texgens use first-pass matrix path with post-transform identity (as expected for this wrapper).
   - `GX_TG_SRTG` uses raster channel color (`R,G`) as generated `S,T`.
   - `GX_TG_BUMP*` performs emboss-style offset generation from eye-space light direction and N/B/T-style basis vectors instead of pass-through behavior.
+  - `GX_TG_SRTG` path now quantizes raster channel `R/G` to 8-bit-equivalent steps before generating `S/T`.
+  - `GX_TG_TEX0..7` sources now follow XF `AB01` input form semantics in shader path (`C=0.0`, `W=1.0`) before first-pass tex matrix math.
+  - Bump-generated coordinates now keep ST projection semantics with generated `q=1.0`.
+  - TEV texcoord source routing for implemented shader stages now accepts generated coordinates `GX_TEXCOORD0..7` on the PC path.
   - Wrapper-level semantics match SDK rev2 convenience behavior.
 
 ## SDK vs Porpoise Diff

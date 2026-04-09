@@ -2,7 +2,7 @@
 
 - Category: `Lighting`
 - Matrix Status: `Implemented`
-- Matrix Notes: Verified `GX_DA_*` attenuation formulas and input guard behavior.
+- Matrix Notes: Verified SDK-parity `GX_DA_*` distance-attenuation formulas and guard/fallback behavior for invalid reference inputs.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,15 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Lighting/GXInitLightDistAttn.html` and SDK source in `reference/gx/GXLight.c`.
+- SDK behavior:
+  - Invalid inputs force `dist_func = GX_DA_OFF`:
+    - `ref_dist < 0`
+    - `ref_br <= 0 || ref_br >= 1`
+  - Computes and writes `k0/k1/k2` by selected distribution:
+    - `GX_DA_GENTLE`, `GX_DA_MEDIUM`, `GX_DA_STEEP`, `GX_DA_OFF`.
+- Runtime behavior in `src/gx/pc_gx.c`:
+  - Mirrors the same guard conditions and per-mode formulas.
+  - Writes only distance attenuation terms (`k0..k2`) into the light object.
+- Result:
+  - Function semantics match SDK for distance attenuation setup.

@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXProject.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Performs model->eye transform via 3x4 modelview matrix.
+  - Branches on `pm[0]` (`GX_PERSPECTIVE` vs `GX_ORTHOGRAPHIC`) with SDK-equivalent clip-space formulas.
+  - Computes screen coordinates using viewport scale/offset exactly in `GXGetViewportv` parameter layout.
+  - Uses null guards in PC path for all input/output pointers (fail-soft behavior).
+- Result: function-level parity is correct for projection math and parameter conventions; no runtime code changes needed.

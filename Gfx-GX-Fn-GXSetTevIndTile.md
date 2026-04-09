@@ -2,45 +2,47 @@
 
 - Category: `Indirect Texturing`
 - Matrix Status: `Partial`
-- Matrix Notes: Implemented helper path (tile-size wrap decode, implicit matrix setup, indirect config); unsupported tile sizes currently fall back to `GX_ITW_OFF`.
+- Matrix Notes: Parity-checked helper semantics (tile-size wrap decode, matrix setup, and indirect stage configuration) are in place; final fidelity is bounded by `GXSetTevIndirect` backend approximation.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Indirect/GXSetTevIndTile.html`
+- SDK source: `reference/gx/GXBump.c` (`GXSetTevIndTile`, around lines 421+)
+- Verified SDK behavior:
+  - Maps tile sizes `{16,32,64,128,256}` to `{GX_ITW_16,32,64,128,256}`.
+  - Invalid tile sizes assert in debug and fall back to `GX_ITW_OFF`.
+  - Builds indirect matrix:
+    - `mtx[0][0] = tilespacing_s / 1024`
+    - `mtx[1][1] = tilespacing_t / 1024`
+    - other terms are `0`
+  - Calls `GXSetIndTexMtx(matrix_sel, mtx, 10)`.
+  - Calls `GXSetTevIndirect(..., format, bias_sel, matrix_sel, wrap_s, wrap_t, FALSE, TRUE, alpha_sel)`.
 
 ## libPorpoise Implementation
 
 - Runtime implementation area: `src/gx`
 - Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Current implementation:
+  - `src/gx/pc_gx.c`: `GXSetTevIndTile` performs the same tile-size wrap mapping (invalid -> `GX_ITW_OFF`), same matrix construction, calls `GXSetIndTexMtx(..., 10)`, and forwards to `GXSetTevIndirect` with `add_prev=GX_FALSE` and `utc_lod=GX_TRUE`.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXSetTevIndTile(...)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - Tile-size decode, matrix setup, and forwarding parameters match SDK.
 - Known divergence:
-  - 
+  - As with other indirect helpers, end-to-end accuracy is limited by remaining `GXSetTevIndirect` approximation points (notably bump-alpha side behavior).
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked (indirect tiling setup path)
+- [x] Pikmin usage path checked (indirect helper forwarding path)
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime patch required for this function; implementation already matched SDK helper behavior.

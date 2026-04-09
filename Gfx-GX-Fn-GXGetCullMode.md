@@ -2,7 +2,7 @@
 
 - Category: `Clipping and Culling`
 - Matrix Status: `Implemented`
-- Matrix Notes: Added getter and verified it returns current tracked culling mode.
+- Matrix Notes: Verified getter returns current API-space culling mode and now follows SDK-style strict output-pointer contract.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Culling/GXGetCullMode.html` and SDK source in `reference/gx/GXGeometry.c`.
+- SDK behavior:
+  - Requires valid output pointer (`mode`) and reports current API-facing cull mode.
+  - Internally translates hardware reject-enum back to API enum when reading.
+- Runtime parity update in `src/gx/pc_gx.c`:
+  - Removed fail-soft null guard from `GXGetCullMode` to match strict SDK pointer contract.
+  - Returns tracked API-space cull mode directly (runtime stores API mode when set).

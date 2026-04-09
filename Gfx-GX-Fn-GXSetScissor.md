@@ -2,7 +2,7 @@
 
 - Category: `Clipping and Culling`
 - Matrix Status: `Implemented`
-- Matrix Notes: Verified against docs; stores GX screen-space scissor (`xOrig/yOrig/wd/ht`) and applies GL scissor in GX top-left coordinate convention.
+- Matrix Notes: Verified against docs; stores GX screen-space scissor (`xOrig/yOrig/wd/ht`), applies GL scissor in GX top-left coordinates, and flushes pending vertices before state switch.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Culling/GXSetScissor.html` and SDK source in `reference/gx/GXTransform.c`.
+- SDK behavior:
+  - Accepts `(xOrig, yOrig, wd, ht)` in screen coordinates with top-left origin.
+  - Writes scissor register state immediately (with in-begin guard via `CHECK_IN_BGN`).
+- Runtime parity update in `src/gx/pc_gx.c`:
+  - Added `pc_gx_flush_if_begin_complete()` at start of `GXSetScissor` so queued geometry is emitted before scissor-state change.
+  - Keeps stored GX scissor rectangle and GL Y-flip mapping unchanged.

@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadNrmMtxImm3x3.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Accepts direct 3x3 input matrix and copies all 9 elements into the destination normal-matrix slot.
+  - Marks modelview state dirty so subsequent draws consume updated normal matrix.
+  - Uses `GXPosNrmMtx`-style slot mapping/validation for destination `id`.
+  - Safe no-op on null input or out-of-range slot mapping.
+- Result: function-level parity is correct for direct 3x3 normal-matrix load semantics; no runtime code changes needed.

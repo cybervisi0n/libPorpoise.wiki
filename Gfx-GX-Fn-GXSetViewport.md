@@ -43,4 +43,13 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXSetViewport.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Stores viewport parameters (`left/top/wd/ht/nearz/farz`) in GX state.
+  - Applies viewport using GX top-left convention with Y-flip for GL backend.
+  - Applies depth range via `glDepthRange(nearz, farz)`.
+  - `GXSetViewportv` and `GXGetViewportv` use matching 6-float layout.
+- Notes:
+  - SDK internally routes `GXSetViewport` through `GXSetViewportJitter(..., VI_FIELD_ABOVE)`.
+  - Current backend’s `GXSetViewport` path is equivalent for non-jittered (field-above) behavior.
+- Result: function-level parity is correct for viewport/depth-range state semantics; no runtime code changes needed.

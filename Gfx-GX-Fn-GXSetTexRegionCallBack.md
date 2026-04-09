@@ -7,40 +7,43 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXSetTexRegionCallback.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXSetTexRegionCallback`)
+- SDK behavior:
+  - Signature: `GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f)`.
+  - Stores callback pointer `f` into GX global texture-region callback slot.
+  - Returns previously configured callback pointer.
+  - Callback is consumed by `GXLoadTexObj` to choose a `GXTexRegion`.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXSetTexRegionCallback`)
+- Behavior:
+  - Canonical symbol implemented as `GXSetTexRegionCallback(...)`.
+  - Compatibility name `GXSetTexRegionCallBack` is provided via macro alias for SDK spelling variants.
+  - Returns previous callback pointer.
+  - Callback is used in `GXLoadTexObj`; if callback is `NULL` or returns `NULL`, runtime falls back to internal default region allocator.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `GXSetTexRegionCallback(GXTexRegionCallback)`
+  - Porpoise: same canonical signature + alias macro `GXSetTexRegionCallBack`
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: stores callback pointer verbatim and returns prior callback.
+  - Porpoise: same return/registration model, with additional fail-soft default fallback when callback is null/unset.
 - Known divergence:
-  - 
+  - SDK does not automatically substitute a default callback on null registration; Porpoise intentionally does for robustness.
+  - TMEM region assignment is compatibility metadata on PC backend, not hardware TMEM policy.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- This page documents the intentional fail-soft null-callback fallback used by the PC backend.

@@ -2,45 +2,50 @@
 
 - Category: `Indirect Texturing`
 - Matrix Status: `Implemented`
-- Matrix Notes: Implemented convenience “disable indirect for stage” setup (`ITM_OFF`, wrap off, no feedback/LOD mods).
+- Matrix Notes: Parity-checked wrapper that disables indirect effects for a TEV stage via canonical `GXSetTevIndirect(...)` direct settings.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Indirect/GXSetTevDirect.html`
+- SDK source: `reference/gx/GXBump.c` (`GXSetTevDirect`, around lines 371+)
+- Verified SDK behavior:
+  - `GXSetTevDirect(tev_stage)` is a convenience call that forwards to:
+    - `ind_stage = GX_INDTEXSTAGE0`
+    - `format = GX_ITF_8`
+    - `bias_sel = GX_ITB_NONE`
+    - `matrix_sel = GX_ITM_OFF`
+    - `wrap_s/t = GX_ITW_OFF`
+    - `add_prev = FALSE`
+    - `utc_lod = FALSE`
+    - `alpha_sel = GX_ITBA_OFF`
+  - Uses `CHECK_IN_BGN` semantics (inherited by forwarded call path).
 
 ## libPorpoise Implementation
 
 - Runtime implementation area: `src/gx`
 - Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Current implementation:
+  - `src/gx/pc_gx.c`: `GXSetTevDirect` forwards to `GXSetTevIndirect` with the same canonical constants as SDK.
+  - Begin-safe behavior is inherited through `GXSetTevIndirect` (which now flushes pending begin state before update).
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXSetTevDirect(GXTevStageID tev_stage)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK and Porpoise both implement this as the canonical direct-mode wrapper over `GXSetTevIndirect`.
 - Known divergence:
-  - 
+  - None in wrapper semantics.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked (wrapper path)
+- [x] Pikmin usage path checked (TEV direct path)
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Build sanity target after update: `pikmin_demo` (Win32 Debug).

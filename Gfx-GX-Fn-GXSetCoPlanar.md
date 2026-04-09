@@ -2,7 +2,7 @@
 
 - Category: `Clipping and Culling`
 - Matrix Status: `Partial`
-- Matrix Notes: Coplanar mode is approximated using `glPolygonOffset` + `GL_POLYGON_OFFSET_FILL`; reference-plane semantics are not fully hardware-accurate.
+- Matrix Notes: Verified SDK intent and emulator guidance; backend uses `glPolygonOffset` + `GL_POLYGON_OFFSET_FILL` approximation, so true GX reference-plane freeze semantics remain partial.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,12 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Culling/GXSetCoPlanar.html` and SDK source in `reference/gx/GXGeometry.c`.
+- SDK behavior:
+  - Enables/disables coplanar (decal) mode by toggling the `ZFREEZE` bit in GEN mode.
+  - Semantics are based on freezing Z slopes from a just-rendered reference triangle.
+- Runtime behavior in `src/gx/pc_gx.c`:
+  - Flushes pending geometry before state change.
+  - Tracks enable state and approximates with `GL_POLYGON_OFFSET_FILL` plus fixed offset values.
+- Known divergence:
+  - Does not replicate hardware reference-plane slope freezing exactly; approximation is practical but not bit-accurate.

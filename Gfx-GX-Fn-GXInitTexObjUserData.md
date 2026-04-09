@@ -2,45 +2,48 @@
 
 - Category: `Texture`
 - Matrix Status: `Implemented`
-- Matrix Notes: Added missing API symbol and storage path; attaches user pointer to texture object (getter tracked separately).
+- Matrix Notes: Verified against SDK docs/source; sets user-data pointer associated with `GXTexObj` and is retrievable via `GXGetTexObjUserData`.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXInitTexObjUserData.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXInitTexObjUserData`)
+- SDK behavior:
+  - Signature: `void GXInitTexObjUserData(GXTexObj* obj, void* user_data)`.
+  - Stores an application-defined pointer in the texture object.
+  - Pointer is returned by `GXGetTexObjUserData`.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c`
+- Behavior:
+  - Uses SDK-style signature with `void* user_data`.
+  - Stores user data in a per-`GXTexObj` side table (needed because PC `GXTexObj` storage differs from SDK internal layout).
+  - `GXInitTexObj` clears existing user data for an object before reinit.
+  - `GXGetTexObjUserData` returns the same pointer previously set.
+  - Fail-soft null handling is used on PC (`obj == NULL` returns safely).
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `GXInitTexObjUserData(GXTexObj*, void*)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: stores user pointer in texture object and getter returns it.
+  - Porpoise: stores/returns the user pointer with equivalent observable behavior.
 - Known divergence:
-  - 
+  - Storage location differs internally (side-table vs SDK struct field), but API behavior is equivalent.
+  - SDK asserts null object in debug; Porpoise fail-soft returns.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- This function is metadata-only and does not alter GL state directly.

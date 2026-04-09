@@ -43,4 +43,13 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadTexMtxIndx.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Sources matrix data from `GX_TEX_MTX_ARRAY` using `mtxIndx * stride`.
+  - Uses documented size-dependent default stride when array stride is zero:
+    - `GX_MTX2x4` -> `8 * sizeof(f32)`
+    - `GX_MTX3x4` -> `12 * sizeof(f32)`
+  - Forwards to `GXLoadTexMtxImm` for destination install (`id`, `type` semantics shared there).
+  - Safe no-op when texture-matrix array base is not configured.
+- Known divergence (keeps status `Partial`):
+  - HW2 post-transform texture matrix ID path (`GX_PTTEXMTX*`) is still not fully implemented in regular runtime texgen flow.

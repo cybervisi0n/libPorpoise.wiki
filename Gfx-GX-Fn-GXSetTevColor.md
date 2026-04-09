@@ -7,40 +7,39 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Tev/GXSetTevColor.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTev.c` (`GXSetTevColor`)
+- SDK behavior:
+  - Writes one TEV color register (`id`) using unsigned 8-bit RGBA inputs from `GXColor`.
+  - Intended for constant TEV register colors; signed 10-bit path is `GXSetTevColorS10`.
+  - SDK debug path checks GX-begin state (no explicit `id` range assert in this function).
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTev.h`
+- Runtime implementation: `src/gx/pc_gx.c` (`GXSetTevColor`)
+- Behavior:
+  - Stores `GXColor` into per-register TEV constant color state and marks TEV-color state dirty.
+  - Uses normalized float storage (`0..1`) for shader consumption.
+  - Applies `id < GX_MAX_TEVREG` guard.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - Signatures match (`GXTevRegID`, `GXColor`).
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - TEV constant register color update behavior matches intended TEV usage.
 - Known divergence:
-  - 
+  - SDK uses BP register writes directly; Porpoise stores normalized float state for shader path.
+  - Porpoise adds explicit `id` bound guard; SDK code path does not include a dedicated `id` assert in this routine.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime code change required in this pass.

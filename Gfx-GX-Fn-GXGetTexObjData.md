@@ -7,40 +7,39 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXGetTexObjData.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXGetTexObjData`)
+- SDK behavior:
+  - Returns base image pointer encoded in texture object state (`image3` field).
+  - No state mutation; pure accessor.
+  - SDK debug path asserts non-null object pointer.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXGetTexObjData`)
+- Behavior:
+  - Reads and returns image pointer from PC texture-object storage via `texobj_get_image_ptr(...)`.
+  - No side effects.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK source uses `const GXTexObj*`.
+  - Porpoise header uses `GXTexObj*` (non-const), but call semantics are equivalent.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: returns texture image base pointer from object.
+  - Porpoise: same.
 - Known divergence:
-  - 
+  - SDK uses assert diagnostics for null pointer; Porpoise getter follows existing fail-soft/undefined-pointer-convention used across several low-level accessors.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime changes were required in this pass.

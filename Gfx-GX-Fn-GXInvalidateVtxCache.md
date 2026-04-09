@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXInvalidateVtxCache.html`:
+  - Signature matches: `void GXInvalidateVtxCache(void)`.
+  - Intended HW behavior: invalidate GP vertex-cache tags for indexed attributes after array relocation/modification.
+  - Manual emulator note says not implemented.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Function exists as explicit no-op (`void GXInvalidateVtxCache(void) { }`).
+  - This is acceptable on the GL backend path because there is no emulated fixed-function GX vertex cache to invalidate.

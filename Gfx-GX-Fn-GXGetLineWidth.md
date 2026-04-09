@@ -43,4 +43,12 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetLineWidth.html`:
+  - Signature matches: `void GXGetLineWidth(u8* width, GXTexOffset* tex_offsets)`.
+  - Returns current line `width` and `tex_offsets` previously set by `GXSetLineWidth`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Null-safe output writes.
+  - Returns tracked GX state values directly:
+    - `g_gx.line_width`
+    - `g_gx.line_tex_offset`
+- Result: docs/runtime parity is correct for this function; no runtime code changes needed.

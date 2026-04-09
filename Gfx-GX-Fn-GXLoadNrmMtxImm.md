@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadNrmMtxImm.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Accepts 3x4 input matrix and loads only the upper-left 3x3 into the normal matrix slot.
+  - Ignores translation column (`mtx[][3]`), matching documented behavior.
+  - Marks modelview state dirty so draws consume updated normal matrix.
+  - Uses `GXPosNrmMtx`-style slot mapping/validation for destination `id`.
+- Result: function-level parity is correct for 3x4-to-3x3 normal-matrix load semantics; no runtime code changes needed.

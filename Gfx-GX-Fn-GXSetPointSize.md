@@ -43,4 +43,11 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXSetPointSize.html`:
+  - Signature matches: `void GXSetPointSize(u8 size, GXTexOffset tex_offsets)`.
+  - Size unit is `1/6` pixel (max effective size `42.5` px at `size=255`).
+  - `tex_offsets` is intended for textured point-corner coordinates after texgen.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Stores `size` and `tex_offsets` in GX state (`g_gx.point_size`, `g_gx.point_tex_offset`).
+  - Applies raster size via OpenGL with unit conversion: `glPointSize(size / 6.0f)`.
+  - Textured point offset behavior is tracked in state but not rasterized in backend (matrix stays `Partial`).

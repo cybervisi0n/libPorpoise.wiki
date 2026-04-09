@@ -43,4 +43,12 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadTexMtxImm.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Accepts both `GX_MTX2x4` and `GX_MTX3x4` input forms.
+  - `GX_MTX2x4`: copies first 2 rows and synthesizes row3 as `[0,0,0,1]` for backend use.
+  - `GX_MTX3x4`: copies full 12 floats directly.
+  - Marks texgen state dirty so updated matrix is applied to subsequent draws.
+  - Matrix ID mapping currently targets first-pass texture matrices (`GX_TEXMTX*` / slot IDs); `GX_IDENTITY` is treated as fixed identity and not writable.
+- Known divergence (keeps status `Partial`):
+  - HW2 post-transform texture matrix IDs (`GX_PTTEXMTX*`) are not yet mapped/loaded in this backend path.

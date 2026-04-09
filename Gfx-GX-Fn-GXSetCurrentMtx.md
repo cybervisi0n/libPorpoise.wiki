@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXSetCurrentMtx.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Maps `GXPosNrmMtx`-style `id` to internal PN matrix slot and updates current matrix selection.
+  - Marks modelview state dirty so subsequent draws use the new current PN matrix.
+  - Safe no-op for invalid/non-mappable IDs in PC fail-soft behavior.
+  - Behavior matches docs note that explicit per-vertex `GX_VA_PNMTXIDX` (when present) can override this default.
+- Result: function-level parity is correct for current PN matrix selection semantics; no runtime code changes needed.

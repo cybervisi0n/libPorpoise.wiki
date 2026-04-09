@@ -43,4 +43,11 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXSetLineWidth.html`:
+  - Signature matches: `void GXSetLineWidth(u8 width, GXTexOffset tex_offsets)`.
+  - Width unit is `1/6` pixel (max effective width `42.5` px at `width=255`).
+  - `tex_offsets` is intended for textured wide-line corner coordinates.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Stores `width` and `tex_offsets` in GX state (`g_gx.line_width`, `g_gx.line_tex_offset`).
+  - Applies raster width via OpenGL with unit conversion: `glLineWidth(width / 6.0f)`.
+  - Wide-line texture offset behavior is tracked in state but not rasterized in backend (matches matrix `Partial`).

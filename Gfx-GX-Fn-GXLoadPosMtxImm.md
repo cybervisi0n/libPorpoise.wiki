@@ -43,4 +43,11 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadPosMtxImm.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Accepts `mtx` pointer + matrix `id`, then copies 12 floats (3x4 row-major) into the selected position matrix slot.
+  - Marks modelview state dirty so subsequent draws consume updated matrix.
+  - Uses slot mapping for `GXPosNrmMtx` IDs (`GX_PNMTX0..GX_PNMTX9` style IDs).
+- Note on SDK nuance:
+  - SDK source comments indicate custom IDs may be used in hardware register space, but manual/API names accepted IDs via `GXPosNrmMtx`.
+  - Current PC backend intentionally tracks the documented PN matrix set only (10 slots), which matches common game/demo usage.

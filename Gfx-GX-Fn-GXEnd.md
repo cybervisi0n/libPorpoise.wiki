@@ -2,45 +2,47 @@
 
 - Category: `Geometry and Vertex`
 - Matrix Status: `Implemented`
-- Matrix Notes: Verified pending-vertex commit + flush semantics.
+- Matrix Notes: SDK/manual parity reviewed: API/signature correct; PC backend commits pending vertex + flushes batch on end.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
+- Manual page: `E:/GPT5/Porpoise_SDK/libPorpoise/reference/man/gfx/gx/Geometry/GXEnd.html`
+- Related page: `E:/GPT5/Porpoise_SDK/libPorpoise/reference/man/gfx/gx/Geometry/GXBegin.html`
+- SDK source parity check area: `E:/GPT5/ACGC-PC-Port-Debug-Stuff/src/static/dolphin/gx`
 - Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+  - [x] Signature/prototype is `void GXEnd(void)`.
+  - [x] Manual notes release GX libraries inline this as a null function.
+  - [x] Manual notes debug GX may use it for begin/end misuse checks.
+  - [x] Every `GXBegin` requires a corresponding `GXEnd`.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
+- Runtime implementation area: `E:/GPT5/Porpoise_SDK/libPorpoise/src/gx/pc_gx.c`
+- Public API surface: `E:/GPT5/Porpoise_SDK/libPorpoise/include/dolphin/gx/GXVert.h`
 - Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+  - [x] API signature matches SDK (`void GXEnd(void)`).
+  - [x] Runtime implementation delegates to `pc_gx_commit_pending_and_flush()`.
+  - [x] Helper no-ops cleanly when not inside `GXBegin`, and commits+flushes when active.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXEnd(void)`
+  - Porpoise: `void GXEnd(void)` (matching)
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK manual: often null inline in non-debug lib, debug lib may validate misuse.
+  - Porpoise: explicit end-of-batch commit+flush to guarantee rendering backend receives finalized primitive data.
 - Known divergence:
-  - 
+  - PC backend performs real runtime work at `GXEnd` (flush), whereas retail SDK commonly inlines a no-op.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Runtime function location: `GXEnd` in `E:/GPT5/Porpoise_SDK/libPorpoise/src/gx/pc_gx.c`.

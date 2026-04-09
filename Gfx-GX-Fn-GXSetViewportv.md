@@ -2,7 +2,7 @@
 
 - Category: `Transformation and Matrix`
 - Matrix Status: `Implemented`
-- Matrix Notes: Verified vector-form viewport setter mapping matches `GXSetViewport` parameter order.
+- Matrix Notes: Verified SDK inline semantics: forwards `vp[0..5]` directly to `GXSetViewport(...)` with no `NULL` guard.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXSetViewportv.html` and SDK header/source in `reference/gx/GXTransform.h` and `reference/gx/GXTransform.c`.
+- SDK behavior:
+  - `GXSetViewportv` is an inline wrapper that directly calls `GXSetViewport(vp[0], ..., vp[5])`.
+  - SDK notes explicitly state it does not check for `NULL` pointers.
+- Runtime parity update in `src/gx/pc_gx.c`:
+  - Removed defensive `if (!vp) return;` from `GXSetViewportv`.
+  - Function now matches SDK call-through semantics exactly.

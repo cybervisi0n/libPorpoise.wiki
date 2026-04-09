@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/DisplayList/GXEndDisplayList.html` and SDK source in `reference/gx/GXDisplayList.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Calls `GXFlush()` during end, matching documented behavior.
+  - Returns `0` when no display list is active (non-assert PC fail-soft path) or when overflow occurred.
+  - On success, returns byte count padded to 32-byte multiple and fills tail with `GX_NOP`.
+  - Clears display-list recording state and resumes normal command submission path.
+- Result: function-level parity is correct for end-recording semantics; no runtime code changes needed.

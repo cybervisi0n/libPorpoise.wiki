@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetVtxDesc.html`:
+  - Signature matches: `void GXGetVtxDesc(GXAttr attr, GXAttrType* type)`.
+  - Behavior: returns current descriptor type for a single attribute in active vertex descriptor state.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Null-safe output pointer guard (`if (!type) return;`).
+  - Returns `g_gx.vtx_desc[attr]` for valid attributes.
+  - Out-of-range attributes return `GX_NONE` (safe PC-side fallback).

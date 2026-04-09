@@ -2,45 +2,45 @@
 
 - Category: `Indirect Texturing`
 - Matrix Status: `Implemented`
-- Matrix Notes: Implemented indirect-stage mapping to texcoord/texmap selectors.
+- Matrix Notes: Parity-checked vs SDK mapping semantics (including `GX_TEXMAP_NULL`/`GX_TEXCOORD_NULL` fallback to stage 0).
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Indirect/GXSetIndTexOrder.html`
+- SDK source: `reference/gx/GXBump.c` (`GXSetIndTexOrder`, around lines 299+)
+- Verified SDK behavior:
+  - Accepts indirect stage id `GX_INDTEXSTAGE0..3`.
+  - Treats `GX_TEXMAP_NULL` as `GX_TEXMAP0`.
+  - Treats `GX_TEXCOORD_NULL` as `GX_TEXCOORD0`.
+  - Validates texmap/texcoord ranges and marks indirect state dirty.
 
 ## libPorpoise Implementation
 
 - Runtime implementation area: `src/gx`
 - Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Current implementation:
+  - `src/gx/pc_gx.c`: `GXSetIndTexOrder` now flushes pending begin state, maps null texmap/texcoord to stage 0, validates ranges, then writes indirect stage mapping.
+  - Runtime upload path maps this state into `u_ind_tc_src[]` and indirect sampler bindings.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `void GXSetIndTexOrder(GXIndTexStageID ind_stage, GXTexCoordID tex_coord, GXTexMapID tex_map)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: null selectors resolve to stage 0 selectors before validation/write.
+  - Porpoise: same semantics now mirrored before runtime state write.
 - Known divergence:
-  - 
+  - Invalid-argument handling is fail-soft early return instead of SDK debug assert.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked (indirect mapping path)
+- [x] Pikmin usage path checked (indirect sampler source selection)
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Build sanity target after update: `pikmin_demo` (Win32 Debug).

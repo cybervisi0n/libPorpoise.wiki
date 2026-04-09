@@ -7,40 +7,39 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXGetTlutObjFmt.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXGetTlutObjFmt`)
+- SDK behavior:
+  - Returns TLUT format (`GXTlutFmt`) from TLUT object state.
+  - No state mutation; pure accessor.
+  - SDK debug path asserts non-null TLUT object pointer.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXGet.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXGetTlutObjFmt`)
+- Behavior:
+  - Returns format from `TLUTOBJ_FORMAT` in PC-side TLUT object storage.
+  - No side effects.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - Manual documents `GXTlutObj*`; SDK source uses `const GXTlutObj*`.
+  - Porpoise uses `GXTlutObj*`; call-site semantics are equivalent for reads.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: returns TLUT format from object.
+  - Porpoise: same.
 - Known divergence:
-  - 
+  - SDK has explicit debug assert on null pointer; Porpoise accessor does not assert in this path.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime code change required in this pass.

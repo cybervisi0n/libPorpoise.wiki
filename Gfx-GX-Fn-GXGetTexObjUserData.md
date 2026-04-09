@@ -7,40 +7,39 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXGetTexObjUserData.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXGetTexObjUserData`)
+- SDK behavior:
+  - Returns the user-data pointer stored in the `GXTexObj`.
+  - No state mutation; pure accessor.
+  - SDK debug path asserts non-null texture object pointer.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXGet.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXGetTexObjUserData`)
+- Behavior:
+  - Returns stored user-data pointer from per-object PC-side metadata.
+  - No side effects.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - Manual documents `GXTexObj*`; SDK source uses `const GXTexObj*`.
+  - Porpoise uses `GXTexObj*`; call-site semantics are equivalent for reads.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: returns pointer previously set by `GXInitTexObjUserData`.
+  - Porpoise: same.
 - Known divergence:
-  - 
+  - SDK has explicit debug assert on null pointer; Porpoise fail-soft returns `NULL` when object pointer is null.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime code change required in this pass.

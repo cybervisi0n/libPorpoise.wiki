@@ -96,74 +96,74 @@ Legend:
 
 ## Texture Coordinate Generation
 - [x] `GXSetTexCoordGen` - Status: Partial - Notes: Verified 4-arg SDK wrapper semantics (`GX_FALSE` + `GX_PTIDENTITY` via `GXSetTexCoordGen2`), accepted-domain validation, per-vertex `TEXnMTXIDX` override path, and active SRTG/emboss texgen behavior; remaining gaps are non-bit-exact emboss edge cases and unenforced manual ordering constraints.
-- [ ] `GXSetNumTexGens` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
-- [x] `GXSetTexCoordGen2 (HW2)` - Status: Partial - Notes: Implemented normalize/postmtx handling for regular texgens (shader plumb-through, 8-texgen uniform upload, and documented MTX2x4 fast-path normalize suppression), plus active SRTG/emboss paths; remaining gaps are non-bit-exact emboss edge cases, partial `Qt'` special-case fidelity, and unenforced manual ordering constraints.
-- [ ] `GXSetTexCoordScaleManually` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
-- [ ] `GXSetTexCoordCylWrap` - Status: Implemented - Notes: Symbol found in include/src (first-pass scan).
+- [x] `GXSetNumTexGens` - Status: Partial - Notes: Verified docs-range clamp (`0..8`) and state update semantics; count now gates TEV texture-coordinate availability on PC path including `GX_TEXCOORD0..7` routing for implemented TEV stages, with remaining full `16`-stage backend parity still pending.
+- [x] `GXSetTexCoordGen2 (HW2)` - Status: Partial - Notes: Implemented normalize/postmtx handling for regular texgens (shader plumb-through, 8-texgen uniform upload, and documented MTX2x4 fast-path behavior), plus active SRTG/emboss paths; remaining gaps are non-bit-exact emboss edge cases and unenforced manual ordering constraints.
+- [x] `GXSetTexCoordScaleManually` - Status: Partial - Notes: Verified SDK semantics and implemented per-texcoord manual scale override (`enable/ss/ts`) in runtime+shader before TEV sampling; automatic SU map-size scaling behavior remains approximate on PC backend.
+- [x] `GXSetTexCoordCylWrap` - Status: Partial - Notes: Implemented API/runtime symbol and per-texcoord S/T cylindrical-wrap state with shader-side seam remap approximation; hardware SU interpolation/clipping edge behavior remains non-bit-exact.
 
 ## Texture
-- [x] `GXInitTexObj` - Status: Implemented - Notes: Verified against docs signature/behavior; initializes image pointer, dimensions/format, wrap and mip flags on both backends.
-- [x] `GXInitTexObjCI` - Status: Implemented - Notes: Verified CI initialization path and TLUT name wiring for indexed formats.
-- [x] `GXInitTexObjLOD` - Status: Partial - Notes: LOD/filter state is stored, but behavior matches docs emulator caveat: some parameters (lod bias/clamp/edge/aniso) are not fully effective.
-- [x] `GXInitTexObjUserData` - Status: Implemented - Notes: Added missing API symbol and storage path; attaches user pointer to texture object (getter tracked separately).
-- [x] `GXLoadTexObj` - Status: Partial - Notes: Verified object-to-texmap load path; backend behavior is functional but still has approximation limits (format/LOD details differ from HW in edge cases).
-- [x] `GXInitTlutObj` - Status: Implemented - Notes: Verified TLUT object initialization (pointer/format/entry-count path).
-- [x] `GXLoadTlut` - Status: Implemented - Notes: Verified TLUT load/state binding by TLUT ID.
-- [x] `GXInitTexCacheRegion` - Status: Partial - Notes: Added region initialization/state storage; TMEM cache semantics are approximated on PC backend.
-- [x] `GXInitTexPreLoadRegion` - Status: Partial - Notes: Added missing API symbol and region state initialization; preload/TMEM behavior remains emulated/approximate.
-- [x] `GXInitTlutRegion` - Status: Partial - Notes: Region initialization implemented with stored metadata; consistent with docs emulator note that TMEM-location semantics are only partially represented.
-- [x] `GXInvalidateTexRegion` - Status: Stub - Notes: Present on both backends; currently no-op/incomplete behavior (docs emulator note says not fully correct).
-- [x] `GXInvalidateTexAll` - Status: Implemented - Notes: Present and intentionally no-op on PC backend (no real TMEM cache to invalidate).
+- [x] `GXInitTexObj` - Status: Implemented - Notes: Verified against SDK docs/source; initializes object state/pointer/size/format/wrap, applies correct mip/non-mip default min-filter behavior (including CI mipmap default), and computes default max LOD from dimensions.
+- [x] `GXInitTexObjCI` - Status: Implemented - Notes: Verified SDK parity: delegates to `GXInitTexObj`, then records CI format + TLUT name; CI mipmap default filter behavior is preserved via base init path.
+- [x] `GXInitTexObjLOD` - Status: Partial - Notes: Verified SDK-style input/range handling (filter/lod/aniso clamps) and state writes; backend still has emulator-style limitations for full lod_bias/bias_clamp/edge/aniso effect.
+- [x] `GXInitTexObjUserData` - Status: Implemented - Notes: Verified SDK parity for signature + behavior (`void*` attachment); pointer is stored per `GXTexObj` and returned by `GXGetTexObjUserData`.
+- [x] `GXLoadTexObj` - Status: Partial - Notes: Verified callback-driven load semantics and fixed GX sampler parity (min/mag filters, LOD, aniso mapping); still partial due to TMEM/HW-specific behavior approximations.
+- [x] `GXInitTlutObj` - Status: Implemented - Notes: Verified SDK-style TLUT object init (pointer/format/entry-count) with fail-soft entry clamp (`<=0x4000`) and format bounds on PC.
+- [x] `GXLoadTlut` - Status: Implemented - Notes: Verified callback-driven TLUT load semantics (`GXSetTlutRegionCallBack`) and backend TLUT state binding; added fail-soft callback fallback and region-size safety clamp.
+- [x] `GXInitTexCacheRegion` - Status: Partial - Notes: SDK-style cache-region packing/normalization added (32B alignment masking + valid size-domain mapping, including odd `NONE`); TMEM hardware/banking semantics remain approximated on PC backend.
+- [x] `GXInitTexPreLoadRegion` - Status: Partial - Notes: SDK-style preload-region packing/metadata added (32B-aligned TMEM/size normalization, preload `image1/image2`, and size-unit storage); TMEM hardware semantics remain approximated on PC backend.
+- [x] `GXInitTlutRegion` - Status: Partial - Notes: SDK-style TLUT-region packing/normalization added (512B TMEM alignment, size clamp, packed `loadTlut1`-equivalent state); TMEM allocator/hardware semantics remain approximated on PC backend.
+- [x] `GXInvalidateTexRegion` - Status: Partial - Notes: Replaced stub with region-overlap based software cache eviction (captures region metadata on load and invalidates matching entries); remains approximate versus hardware TMEM tag invalidation.
+- [x] `GXInvalidateTexAll` - Status: Implemented - Notes: Replaced no-op with full software texture-cache invalidation and active texmap unbind, matching SDK intent to force texture reload.
 - [x] `GXSetTexRegionCallBack` - Status: Partial - Notes: Added compatibility alias + callback registration/return-old behavior; `NULL` restores default callback and callback is invoked from `GXLoadTexObj`, but TMEM region policy is approximated on PC backend.
-- [x] `GXSetTlutRegionCallBack` - Status: Partial - Notes: Implemented callback registration/return-old behavior with default fallback; callback is invoked from TLUT/CI load paths, while TMEM region semantics remain approximate.
-- [x] `GXPreLoadEntireTexture` - Status: Partial - Notes: Implemented API with PC approximation (ensures texture upload); true TMEM preloading is not emulated.
-- [x] `GXLoadTexObjPreLoaded` - Status: Partial - Notes: Implemented API and explicit-region load path with callback bypass behavior; underlying preload semantics remain approximated.
+- [x] `GXSetTlutRegionCallBack` - Status: Partial - Notes: Implemented callback registration/return-old behavior with default fallback; both SDK spelling variants (`Callback`/`CallBack`) are source-compatible via aliasing, and callback is invoked from TLUT/CI load paths while TMEM region semantics remain approximate.
+- [x] `GXPreLoadEntireTexture` - Status: Partial - Notes: Implemented API with PC approximation (forces upload path, restores prior texmap-0 binding, and records explicit preload-region metadata for region-based invalidation); true TMEM preloading is not emulated.
+- [x] `GXLoadTexObjPreLoaded` - Status: Partial - Notes: Implemented explicit-region texture load path with SDK-aligned texture-region callback bypass (explicit region forced) while retaining TLUT callback path for CI textures; preload/TMEM behavior remains approximated.
 - [x] `GXGetTexObjData` - Status: Implemented - Notes: Getter returns texture image pointer from object state.
-- [x] `GXGetTexObjWidth` - Status: Implemented - Notes: Getter returns texture width from object state.
-- [x] `GXGetTexObjHeight` - Status: Implemented - Notes: Getter returns texture height from object state.
-- [x] `GXGetTexObjFmt` - Status: Implemented - Notes: Getter returns texture format.
-- [x] `GXGetTexObjWrapS` - Status: Implemented - Notes: Getter returns S wrap mode.
-- [x] `GXGetTexObjWrapT` - Status: Implemented - Notes: Getter returns T wrap mode.
-- [x] `GXGetTexObjMipMap` - Status: Implemented - Notes: Getter returns mipmap enable flag.
-- [x] `GXGetTexObjUserData` - Status: Implemented - Notes: Implemented user-data retrieval for pointers set via `GXInitTexObjUserData`.
-- [x] `GXGetTexObjAll` - Status: Implemented - Notes: Implemented full texture-object aggregate getter (`data/size/format/wrap/mipmap`).
-- [x] `GXGetTlutObjData` - Status: Implemented - Notes: Getter returns TLUT data pointer.
-- [x] `GXGetTlutObjFmt` - Status: Implemented - Notes: Getter returns TLUT format.
-- [x] `GXGetTlutObjNumEntries` - Status: Implemented - Notes: Getter returns TLUT entry count.
-- [x] `GXGetTlutObjAll` - Status: Implemented - Notes: Implemented aggregate TLUT getter (`lut/fmt/n_entries`).
-- [x] `GXGetTexBufferSize` - Status: Implemented - Notes: Implemented size calculator following GX tile/block sizing rules (including mip chain accumulation).
+- [x] `GXGetTexObjWidth` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns texture width from object state.
+- [x] `GXGetTexObjHeight` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns texture height from object state.
+- [x] `GXGetTexObjFmt` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns texture format.
+- [x] `GXGetTexObjWrapS` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns S wrap mode.
+- [x] `GXGetTexObjWrapT` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns T wrap mode.
+- [x] `GXGetTexObjMipMap` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns mipmap enable flag.
+- [x] `GXGetTexObjUserData` - Status: Implemented - Notes: Parity-checked vs SDK; returns pointer set by `GXInitTexObjUserData` (Porpoise null-object path returns `NULL`).
+- [x] `GXGetTexObjAll` - Status: Implemented - Notes: Parity-checked vs SDK; aggregate getter (`data/size/format/wrap/mipmap`) with nullable-out-pointer convenience.
+- [x] `GXGetTlutObjData` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns TLUT data pointer.
+- [x] `GXGetTlutObjFmt` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns TLUT format.
+- [x] `GXGetTlutObjNumEntries` - Status: Implemented - Notes: Parity-checked vs SDK; getter returns TLUT entry count.
+- [x] `GXGetTlutObjAll` - Status: Implemented - Notes: Parity-checked vs SDK; aggregate TLUT getter (`lut/fmt/n_entries`) with nullable-out-pointer convenience.
+- [x] `GXGetTexBufferSize` - Status: Implemented - Notes: Parity-checked vs SDK tile/block math + mip accumulation; known divergence: fail-soft validation and explicit `GX_CTF_YUVA8` handling.
 
 ## Texture Environment
-- [x] `GXSetTevOp` - Status: Implemented - Notes: Implemented helper wiring for `MODULATE/DECAL/BLEND/REPLACE/PASSCLR`; stage 0 uses raster color/alpha and later stages use `CPREV/APREV` per GX docs.
-- [x] `GXSetTevColorIn` - Status: Implemented - Notes: Implemented with typed TEV color args and per-stage state updates.
-- [x] `GXSetTevAlphaIn` - Status: Implemented - Notes: Implemented with typed TEV alpha args and per-stage state updates.
-- [x] `GXSetTevColorOp` - Status: Implemented - Notes: Implemented add/sub/compare op state, bias, scale, clamp-enable, and output register selection.
-- [x] `GXSetTevAlphaOp` - Status: Implemented - Notes: Implemented alpha combiner op/bias/scale/clamp-enable/output configuration.
-- [x] `GXSetTevColor` - Status: Implemented - Notes: Implemented typed register-color upload (`GXColor`) for TEV color registers.
-- [x] `GXSetTevColorS10` - Status: Implemented - Notes: Implemented signed color register upload path (`GXColorS10`) with normalized storage in backend state.
-- [x] `GXSetTevClampMode (HW1)` - Status: Partial - Notes: API/symbol implemented and tracked per stage; HW1 nonlinear clamp modes are not fully emulated on HW2-style backend.
-- [x] `GXSetAlphaCompare` - Status: Implemented - Notes: Implemented dual compare + logical combine state (`comp0/ref0 op comp1/ref1`).
-- [x] `GXSetTevKColorSel (HW2)` - Status: Implemented - Notes: Implemented per-stage K-color selector state.
-- [x] `GXSetTevKAlphaSel (HW2)` - Status: Implemented - Notes: Implemented per-stage K-alpha selector state.
-- [x] `GXSetTevKColor (HW2)` - Status: Implemented - Notes: Implemented typed konst-color register upload (`GXColor`).
-- [x] `GXSetTevSwapMode (HW2)` - Status: Implemented - Notes: Implemented per-stage raster/texture swap selector state.
-- [x] `GXSetTevSwapModeTable (HW2)` - Status: Implemented - Notes: Implemented swap-table channel routing for all four swap tables.
-- [x] `GXSetTevOrder` - Status: Implemented - Notes: Implemented stage texture-coordinate/map/channel routing, including `GX_*_NULL` paths used by SDK demos.
-- [x] `GXSetZTexture` - Status: Partial - Notes: Implemented z-texture op/fmt/bias state and shader hook-up; format-specific hardware behavior is approximated.
-- [x] `GXSetNumTevStages` - Status: Partial - Notes: Implemented with GX API clamping and backend stage count update; current PC backend caps active stages to `PC_GX_MAX_TEV_STAGES` (4), not full hardware 16.
+- [x] `GXSetTevOp` - Status: Implemented - Notes: Parity-checked vs SDK helper wiring for `MODULATE/DECAL/BLEND/REPLACE/PASSCLR`; stage 0 uses raster color/alpha and later stages use `CPREV/APREV` (invalid-mode path is fail-soft vs SDK assert).
+- [x] `GXSetTevColorIn` - Status: Implemented - Notes: Parity-checked vs SDK stage arg wiring; HW2-style no implicit swap-mode mutation; invalid-range handling is fail-soft vs SDK assert.
+- [x] `GXSetTevAlphaIn` - Status: Implemented - Notes: Parity-checked vs SDK stage arg wiring; invalid-range handling is fail-soft vs SDK assert.
+- [x] `GXSetTevColorOp` - Status: Implemented - Notes: Parity-checked for state wiring; known divergence: PC shader path does not yet fully emulate `GX_TEV_COMP_*` compare semantics.
+- [x] `GXSetTevAlphaOp` - Status: Implemented - Notes: Parity-checked for state wiring; known divergence: PC shader path does not yet fully emulate `GX_TEV_COMP_*` compare semantics.
+- [x] `GXSetTevColor` - Status: Implemented - Notes: Parity-checked vs SDK constant-register update semantics; PC backend stores normalized float state for shader path.
+- [x] `GXSetTevColorS10` - Status: Implemented - Notes: Parity-checked signed-10-bit handling: components are wrapped through TEV 11-bit register semantics (`& 0x7FF` + sign extension) before backend `/255` normalization.
+- [x] `GXSetTevClampMode (HW1)` - Status: Implemented - Notes: Parity-checked HW1 clamp-mode emulation (`GX_TC_LINEAR/LE/GE/EQ`) now applied at TEV register writeout in shader, driven by per-stage mode + color/alpha clamp flags.
+- [x] `GXSetAlphaCompare` - Status: Implemented - Notes: Parity-checked dual alpha compare + combine (`comp0/ref0 op comp1/ref1`); compare/op fields are masked to hardware bit widths before shader evaluation.
+- [x] `GXSetTevKColorSel (HW2)` - Status: Implemented - Notes: Parity-checked per-stage konst-color selector state with hardware-width masking (`sel & 0x1F`).
+- [x] `GXSetTevKAlphaSel (HW2)` - Status: Implemented - Notes: Parity-checked per-stage konst-alpha selector state with hardware-width masking (`sel & 0x1F`).
+- [x] `GXSetTevKColor (HW2)` - Status: Implemented - Notes: Parity-checked konst-color register update (`GX_KCOLOR0..3`), stored for TEV shader evaluation via `u_kcolor`.
+- [x] `GXSetTevSwapMode (HW2)` - Status: Implemented - Notes: Parity-checked per-stage raster/texture swap selectors with hardware-width masking (`ras_sel/tex_sel & 0x3`).
+- [x] `GXSetTevSwapModeTable (HW2)` - Status: Implemented - Notes: Parity-checked swap-table channel routing for all four tables with hardware-width masking on per-channel selectors (`& 0x3`).
+- [x] `GXSetTevOrder` - Status: Implemented - Notes: Parity-checked vs SDK `GXTev.c`: applies map normalization (`map & ~GX_TEX_DISABLE`, fallback to `GX_TEXMAP0`), coord normalization (`GX_TEXCOORD_NULL` -> `GX_TEXCOORD0`), and explicit texture-lookup enable from `map != GX_TEXMAP_NULL && !(map & GX_TEX_DISABLE)`.
+- [x] `GXSetZTexture` - Status: Partial - Notes: Parity-checked vs SDK: validates `op` (`DISABLE/ADD/REPLACE`), validates `fmt` (`Z8/Z16/Z24X8`, fail-soft fallback), keeps `bias` as unsigned u24, sources z-texture from last active TEV stage, and applies add/replace+bias in u24-style depth arithmetic before depth write.
+- [x] `GXSetNumTevStages` - Status: Implemented - Notes: Parity-checked vs SDK/manual: enforces minimum 1 stage and maximum 16 stages (`PC_GX_MAX_TEV_STAGES = 16`) with fail-soft clamp in PC backend (SDK asserts in debug); updates active TEV stage count used by shader/runtime.
 
 ## Indirect Texturing
-- [x] `GXSetNumIndStages` - Status: Implemented - Notes: Implemented with range clamp to 0..4 indirect stages.
-- [x] `GXSetIndTexOrder` - Status: Implemented - Notes: Implemented indirect-stage mapping to texcoord/texmap selectors.
-- [x] `GXSetIndTexCoordScale` - Status: Implemented - Notes: Implemented per-indirect-stage S/T scale selector programming.
-- [x] `GXSetIndTexMtx` - Status: Implemented - Notes: Implemented matrix-slot decode (`ITM_0..2`, `ITM_S*`, `ITM_T*`) and 2x3 matrix + scale upload.
-- [x] `GXSetTevIndWarp` - Status: Implemented - Notes: Implemented convenience wrapper over `GXSetTevIndirect` (signed-offset and replace/wrap mapping per docs).
-- [x] `GXSetTevIndTile` - Status: Partial - Notes: Implemented helper path (tile-size wrap decode, implicit matrix setup, indirect config); unsupported tile sizes currently fall back to `GX_ITW_OFF`.
-- [x] `GXSetTevIndBumpST` - Status: Implemented - Notes: Implemented 3-stage EMBM helper sequence (`S*`, `T*`, then feedback stage).
-- [x] `GXSetTevIndRepeat` - Status: Implemented - Notes: Implemented feedback helper via `addPrev=TRUE` + wrap0 direct path.
-- [x] `GXSetTevIndBumpXYZ` - Status: Implemented - Notes: Implemented EMBM `dX/dY/dZ` helper as signed warp (`GX_ITB_STU`).
-- [x] `GXSetTevIndirect` - Status: Partial - Notes: Full API/state wiring implemented; final HW-accurate behavior remains approximated by the PC shader backend.
-- [x] `GXSetTevDirect` - Status: Implemented - Notes: Implemented convenience “disable indirect for stage” setup (`ITM_OFF`, wrap off, no feedback/LOD mods).
+- [x] `GXSetNumIndStages` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: sets active indirect-stage count (`0..GX_MAX_INDTEXSTAGE`), now flushes pending begin state before update, and uses fail-soft clamp where SDK uses debug assert.
+- [x] `GXSetIndTexOrder` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: maps `GX_TEXMAP_NULL`/`GX_TEXCOORD_NULL` to stage-0 selectors, validates ranges, and updates indirect stage mapping (fail-soft where SDK uses debug asserts).
+- [x] `GXSetIndTexCoordScale` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: begin-safe stage programming for indirect S/T scale selectors (`GX_INDTEXSTAGE0..3`) with fail-soft clamp for out-of-range scale enums.
+- [x] `GXSetIndTexMtx` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: begin-safe update, matrix-id decode with invalid-id fallback to slot 0, fixed-point-equivalent coefficient quantization, and `(scale_exp+17)` exponent semantics reflected in runtime.
+- [x] `GXSetTevIndWarp` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: canonical wrapper (`GX_ITF_8`) with `signed_offset -> GX_ITB_STU/NONE`, `replace_mode -> GX_ITW_0/OFF`, and no add-prev/utc-lod/bump-alpha.
+- [x] `GXSetTevIndTile` - Status: Partial - Notes: Parity-checked vs SDK `GXBump.c`: tile-size->wrap decode, `tilespacing/1024` matrix construction, `GXSetIndTexMtx(...,10)`, and `GXSetTevIndirect(..., add_prev=FALSE, utc_lod=TRUE)` match; overall status remains Partial due shared `GXSetTevIndirect` backend approximation.
+- [x] `GXSetTevIndBumpST` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: 3-stage helper sequence (`S*`, `T*`, feedback stage) and parameters match; invalid matrix selection remains fail-soft (SDK debug assert equivalent).
+- [x] `GXSetTevIndRepeat` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: wrapper over `GXSetTevIndirect` using `add_prev=TRUE`, `GX_ITW_0/GX_ITW_0`, `GX_ITM_OFF`, and `GX_ITBA_OFF`.
+- [x] `GXSetTevIndBumpXYZ` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: single-stage wrapper over `GXSetTevIndirect` using `GX_ITF_8`, `GX_ITB_STU`, wrap OFF/OFF, no add-prev, no utc-lod, and bump alpha OFF.
+- [x] `GXSetTevIndirect` - Status: Partial - Notes: Parity pass added begin-safe update plus shader-side `GX_ITF_*` quantization, per-component bias behavior, `add_prev` chaining, and `utc_lod` (LOD from unmodified coords); bump-alpha (`alpha_sel`) remains approximate.
+- [x] `GXSetTevDirect` - Status: Implemented - Notes: Parity-checked vs SDK `GXBump.c`: canonical wrapper over `GXSetTevIndirect` with direct-mode settings (`GX_ITM_OFF`, wrap off, no add-prev, no utc_lod, no bump alpha).
 
 ## Pixel Processing
 - [x] `GXSetFog` - Status: Implemented - Notes: Implemented typed fog state programming (type/start/end/near/far/color) and shader uniform upload path.

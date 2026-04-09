@@ -2,7 +2,7 @@
 
 - Category: `Geometry and Vertex`
 - Matrix Status: `Implemented`
-- Matrix Notes: Added full list getter for POS/NRM/NBT/CLR0/CLR1/TEX0-7 plus `GX_VA_NULL` terminator.
+- Matrix Notes: Returns SDK-ordered VAT list for `GX_VA_POS..GX_VA_TEX7` and appends `GX_VA_NULL` terminator.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,8 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetVtxAttrFmtv.html` and SDK source in `reference/gx/GXAttr.c`.
+- Runtime parity updates in `src/gx/pc_gx.c`:
+  - Iteration range now matches SDK: `GX_VA_POS .. GX_VA_TEX7` only.
+  - Appends `GX_VA_NULL` terminator after the fixed range.
+  - Uses `GXGetVtxAttrFmt` for each entry to keep shared parity logic.

@@ -2,45 +2,49 @@
 
 - Category: `Texture`
 - Matrix Status: `Partial`
-- Matrix Notes: Implemented API with PC approximation (ensures texture upload); true TMEM preloading is not emulated.
+- Matrix Notes: Implemented API with PC approximation (forces upload path and now honors explicit preload region metadata for invalidation); true TMEM preloading is not emulated.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXPreLoadEntireTexture.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXPreLoadEntireTexture`)
+- SDK behavior:
+  - Signature: `void GXPreLoadEntireTexture(GXTexObj* tex_obj, GXTexRegion* region)`.
+  - Loads texture data from main memory into TMEM preload region.
+  - Requires matching preload region configuration (`GXInitTexPreLoadRegion`).
+  - Preload does not itself bind the texture for TEV use; `GXLoadTexObjPreLoaded` is required afterward.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXPreLoadEntireTexture`)
+- Behavior:
+  - Signature matches SDK.
+  - Fail-soft validation: returns if `tex_obj` or `region` is null.
+  - Uses `GXLoadTexObj(tex_obj, GX_TEXMAP0)` with callback bypass to force upload path without changing callback policy.
+  - Restores prior texmap-0 binding/state after upload, so preload call does not permanently alter active slot 0 binding.
+  - Attaches explicit `region` metadata to the uploaded cache entry (for subsequent `GXInvalidateTexRegion` overlap handling).
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: `GXPreLoadEntireTexture(GXTexObj*, GXTexRegion*)`
+  - Porpoise: same
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: true TMEM preload transfer path.
+  - Porpoise: software approximation that guarantees upload and tracks preload-region metadata.
 - Known divergence:
-  - 
+  - No physical TMEM preload DMA/banking behavior on PC backend.
+  - Uses temporary texmap-0 upload path internally instead of dedicated hardware preload op sequence.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- This pass improves region-aware invalidation behavior for preloaded textures without expanding TMEM emulation scope.

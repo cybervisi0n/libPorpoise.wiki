@@ -2,7 +2,7 @@
 
 - Category: `Clipping and Culling`
 - Matrix Status: `Partial`
-- Matrix Notes: Offset is applied to viewport/scissor and quantized to even pixel values per docs; behavior is a practical PC approximation.
+- Matrix Notes: Offset is applied to viewport/scissor, quantized to even pixels per docs, and state-change ordering now flushes pending geometry before applying new offsets.
 - Matrix Link: [[Gfx-GX-API-Matrix]]
 
 ## Official SDK (Reference)
@@ -43,4 +43,12 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Culling/GXSetScissorBoxOffset.html` and SDK source in `reference/gx/GXTransform.c`.
+- SDK behavior:
+  - Accepts signed offsets, converts into hardware 2x2 region coordinates (effectively half-resolution fields).
+  - Offset semantics require even pixel granularity.
+- Runtime behavior in `src/gx/pc_gx.c`:
+  - Enforces even offsets via bit-clear (`& ~1`), stores offset, and reapplies viewport/scissor transforms.
+  - Added `pc_gx_flush_if_begin_complete()` before offset change to preserve draw/state ordering parity.
+- Known divergence:
+  - Hardware register packing/domain assertions are not emulated bit-for-bit; backend applies practical screen-space offset transform.

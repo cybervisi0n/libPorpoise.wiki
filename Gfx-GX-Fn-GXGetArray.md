@@ -43,4 +43,8 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Geometry/GXGetArray.html`.
+- Runtime parity updates in `src/gx/pc_gx.c`:
+  - `GX_VA_NBT` now aliases to `GX_VA_NRM` array slot on readback (mirrors `GXSetArray` behavior).
+  - Accepted attribute range matches SDK-style array attrs (`GX_VA_POS .. GX_LIGHT_ARRAY`) with safe early return otherwise.
+  - Returns stored `base_ptr` + `stride`; null-safe output pointers default to `NULL`/`0` on invalid input.

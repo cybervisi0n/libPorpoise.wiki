@@ -7,40 +7,41 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Lighting/GXInitLightColor.html`
+- Reference source: `reference/gx/GXLight.c` (`GXInitLightColor`)
+- SDK behavior:
+  - Signature: `void GXInitLightColor(GXLightObj* lt_obj, GXColor color)`.
+  - Writes the light color into the light object only (no hardware register load).
+  - Reference implementation stores `GXColor` bytes as a packed `u32` in object color storage.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXLighting.h`
+- Runtime implementation: `src/gx/pc_gx.c` (`GXInitLightColor`)
+- Behavior:
+  - Packs `GXColor {r,g,b,a}` into internal 32-bit color storage and writes into light object state.
+  - Loaded to active backend light state later via `GXLoadLightObjImm/Indx`.
+  - Getter path (`GXGetLightColor`) returns the stored bytes back to `GXColor`.
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK: typed `GXLightObj*`.
+  - Porpoise: typed in public header; runtime definition uses internal `void*` ABI-equivalent pointer.
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - SDK: store RGBA color in light object memory.
+  - Porpoise: same RGBA storage semantics.
 - Known divergence:
-  - 
+  - Porpoise calls `pc_gx_lightobj_sanitize` before setting color; SDK reference path directly writes color field.
 
 ## Validation Checklist
 
-- [ ] GX demo coverage checked
-- [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] GX demo coverage checked
+- [x] Pikmin usage path checked
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- Verified manual semantics in `reference/man/gfx/gx/Lighting/GXInitLightColor.html`.
+- Verified reference storage behavior in `reference/gx/GXLight.c` (`obj->Color = *(u32*)(&color)`).

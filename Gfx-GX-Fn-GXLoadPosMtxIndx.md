@@ -43,4 +43,10 @@
 
 ## Working Notes
 
-- 
+- Docs checked against `reference/man/gfx/gx/Transform/GXLoadPosMtxIndx.html` and SDK source in `reference/gx/GXTransform.c`.
+- Runtime checked in `src/gx/pc_gx.c`:
+  - Reads matrix data from `GX_POS_MTX_ARRAY` (`g_gx.array_base[GX_POS_MTX_ARRAY]`) using `mtx_indx * stride`.
+  - Uses documented default 3x4 stride when array stride is zero (`12 * sizeof(f32)`).
+  - Forwards loaded 3x4 matrix to `GXLoadPosMtxImm` for slot install at `id`.
+  - Safe no-op when matrix array base is not configured.
+- Result: function-level parity is correct for indexed position-matrix loading semantics; no runtime code changes needed.

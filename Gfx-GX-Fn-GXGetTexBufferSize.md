@@ -7,40 +7,43 @@
 
 ## Official SDK (Reference)
 
-- Manual root: `reference/rvlsdk/man/en_US/gx`
-- Primary SDK source area: `demos/PikminDemo/src/gx` (GC-style Dolphin GX source)
-- Notes:
-  - [ ] Confirm official signature/prototype
-  - [ ] Confirm documented side effects (register/state updates)
-  - [ ] Confirm special behavior and edge cases from manual
+- Manual page: `reference/man/gfx/gx/Texture/GXGetTexBufferSize.html`
+- SDK source: `reference/ACGC-PC-Port/src/static/dolphin/gx/GXTexture.c` (`GXGetTexBufferSize`, `__GXGetTexTileShift`)
+- SDK behavior:
+  - Computes tile-padded byte size using per-format tile shift and block size (32-byte blocks; 64-byte blocks for `GX_TF_RGBA8` and `GX_TF_Z24X8`).
+  - For mipmaps, accumulates each level up to `max_lod` (early-out once `1x1` is reached).
+  - SDK debug path asserts:
+    - `width <= 1024`, `height <= 1024`
+    - valid texture format
+    - when mipmap is enabled: width/height must be powers of two.
 
 ## libPorpoise Implementation
 
-- Runtime implementation area: `src/gx`
-- Public API surface: `include/dolphin/gx`
-- Notes:
-  - [ ] Confirm API signature matches SDK
-  - [ ] Confirm state writes match SDK semantics
-  - [ ] Confirm backend behavior in PC renderer path
+- Public API declaration: `include/dolphin/gx/GXTexture.h`
+- Runtime implementation: `src/gx/pc_gx_texture.c` (`GXGetTexBufferSize`)
+- Behavior:
+  - Uses GX tile/block math and mip chain accumulation equivalent to SDK for standard texture formats.
+  - Includes `GX_CTF_YUVA8` in the 64-byte block path (PC extension behavior).
+  - Fail-soft for invalid inputs/formats (no assert trap in getter path).
 
 ## SDK vs Porpoise Diff
 
 - Signature parity:
-  - SDK:
-  - Porpoise:
+  - SDK source takes `u8 mipmap`; public docs describe `GXBool`.
+  - Porpoise uses `GXBool mipmap` (doc-compatible).
 - Behavioral parity:
-  - SDK:
-  - Porpoise:
+  - Matching core tile-size and mip-level accumulation behavior.
 - Known divergence:
-  - 
+  - SDK debug asserts on invalid dimensions/format/power-of-two mipmap inputs; Porpoise does not assert and instead computes a fail-soft result.
+  - Porpoise handles `GX_CTF_YUVA8` explicitly as 64-byte block path; SDK ACGC reference does not list that case in `GXGetTexBufferSize`.
 
 ## Validation Checklist
 
 - [ ] GX demo coverage checked
 - [ ] Pikmin usage path checked
-- [ ] Matrix status updated if needed
-- [ ] Notes updated with concrete file/function references
+- [x] Matrix status updated if needed
+- [x] Notes updated with concrete file/function references
 
 ## Working Notes
 
-- 
+- No runtime code change in this pass; parity review focused on documented behavior and explicit divergences.
